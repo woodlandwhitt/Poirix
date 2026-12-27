@@ -57,8 +57,15 @@ jobs:
           sudo chown "$USER" /dev/kvm
           export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
           image='system-images;android-34;google_apis;x86_64'
-          timeout 150 sdkmanager "emulator" "$image" > sdk.log
-          echo no | avdmanager create avd -f -n Harbor -k "$image"
+          timeout 220 sdkmanager "emulator" "$image" > sdk.log
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          avd="$ANDROID_AVD_HOME/Harbor.avd"
+          echo no | avdmanager create avd -f -n Harbor -k "$image" -p "$avd"
+          test -s "$avd/config.ini"
+          printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-34\n' "$avd" > "$ANDROID_AVD_HOME/Harbor.ini"
+          emulator -list-avds | grep Harbor
           emulator -accel-check || true
       - name: Install and play through touch input
         timeout-minutes: 5
