@@ -185,7 +185,7 @@ func pause_game():
 	ui.hud.hide()
 	ui.resume.visible=live or config.has_section("story")
 	ui.resume.text="Resume" if live else "Continue story"
-	ui.best.text="ARENA BEST   /   %d     •     BUILD 01"%record
+	ui.best.text="ARENA BEST   /   %d     •     BUILD 02"%record
 	get_tree().paused=true
 	process_mode=Node.PROCESS_MODE_ALWAYS
 	game_nodes.process_mode=Node.PROCESS_MODE_PAUSABLE
@@ -756,7 +756,7 @@ func checks():
 	open_book()
 	scribble()
 	cast()
-	if made.size()!=1 or !made[0].get_child(0) is CollisionPolygon3D: return fail("mesh")
+	if made.size()!=1 or !made[0].get_child(0) is CollisionShape3D: return fail("mesh")
 	for i in 10: await get_tree().physics_frame
 	walk=Vector2.UP
 	for i in 231: await get_tree().physics_frame
@@ -779,6 +779,12 @@ func checks():
 	interact()
 	if !won: return fail("beacon")
 	begin(1)
+	open_book()
+	ui.pad.lines=[PackedVector2Array([Vector2(236,344),Vector2(371,344),Vector2(623,345),Vector2(661,345)])]
+	ui.select(0)
+	cast()
+	if !made[0].get_child(0).shape is ConcavePolygonShape3D: return fail("swipe")
+	erase()
 	for i in [1,3,4,5]:
 		open_book()
 		scribble()

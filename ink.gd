@@ -118,14 +118,27 @@ static func form(polys,role:int,mat:Material,preview=false):
 			vertex(st,a,low)
 			vertex(st,a,high)
 			vertex(st,b,high)
-		if !preview and role<4:
-			var c=CollisionPolygon3D.new()
-			c.polygon=poly
-			c.depth=depth
-			obj.add_child(c)
+		if !preview and role in [2,3]:
+			# A convex hull per moving stroke avoids unstable thin concavities.
+			var hull=PackedVector3Array()
+			for pt in poly:
+				hull.append(Vector3(pt.x,pt.y,low))
+				hull.append(Vector3(pt.x,pt.y,high))
+			var collision=CollisionShape3D.new()
+			var convex=ConvexPolygonShape3D.new()
+			convex.points=hull
+			collision.shape=convex
+			obj.add_child(collision)
 	st.generate_normals()
 	var m=MeshInstance3D.new()
 	m.mesh=st.commit()
+	if !preview and role<2:
+		# Static walkways and guards follow the rendered faces exactly.
+		var collision=CollisionShape3D.new()
+		var trimesh=m.mesh.create_trimesh_shape()
+		trimesh.backface_collision=true
+		collision.shape=trimesh
+		obj.add_child(collision)
 	m.material_override=mat
 	obj.add_child(m)
 	return obj

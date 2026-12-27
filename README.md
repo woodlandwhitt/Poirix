@@ -1,6 +1,6 @@
 # POIRIX · The Broken Crossing
 
-An Android-first game prototype built with Godot 4.9 dev 1. Rescue two villagers on the far island, fight the Tide Keeper and rekindle the lighthouse. The game runs offline. Spoken lines use the device's English text-to-speech service when available. Captions work without speech.
+An Android-first game prototype built with Godot 4.9 dev 1. On Android, the game uses the mobile Vulkan renderer with reduced OpenGL fallback limits. Rescue two villagers on the far island, fight the Tide Keeper and rekindle the lighthouse. The game runs offline. Spoken lines use the device's English text-to-speech service when available. Captions work without speech.
 
 ## Play
 

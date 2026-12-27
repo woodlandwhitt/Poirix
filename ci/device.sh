@@ -10,10 +10,10 @@ function finish_test() {
   kill "$pid" || true
 }
 trap finish_test EXIT
-for tick in {1..68}; do
+for tick in {1..52}; do
   if ! kill -0 "$pid" 2>/dev/null; then exit 1; fi
   if timeout 4 adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; then break; fi
-  sleep 2
+  sleep 3
 done
 timeout 10 adb shell getprop sys.boot_completed | grep -q 1
 adb shell input keyevent 82
@@ -23,21 +23,22 @@ adb shell getprop ro.product.cpu.abilist
 timeout 50 adb install build/Poirix.apk
 pkg=com.woodlandwhitt.poirix
 timeout 25 adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p "$pkg"
-sleep 17
+sleep 28
 capture(){
   adb exec-out screencap -p > "device/$1.png"
   adb shell pidof "$pkg"
 }
 capture menu
 adb shell input tap 268 389
-sleep 4
+sleep 9
 capture play
 adb shell input tap 1155 617
-sleep 3
+sleep 6
 adb shell input swipe 236 344 661 345 1250
-sleep 2
+sleep 3
 capture sketch
 adb shell input tap 1007 618
-sleep 3
+sleep 6
 capture result
 adb logcat -d -s godot Godot AndroidRuntime | tail -40
+if adb logcat -d -s godot Godot AndroidRuntime | grep -E 'SCRIPT ERROR|SHADER ERROR|Program linking failed|Convex decomposing failed|FATAL EXCEPTION'; then exit 1; fi
