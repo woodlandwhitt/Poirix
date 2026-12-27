@@ -22,9 +22,11 @@ grep -F 'POIRIX PASS' /tmp/play.log
 apk=build/Poirix.apk
 godot --headless --export-debug Android "$apk" 2>&1 | tee /tmp/export.log
 "$tools/apksigner" verify --verbose "$apk"
-"$tools/aapt" dump badging "$apk" > /tmp/manifest
-grep -F "package: name='com.woodlandwhitt.poirix'" /tmp/manifest
-grep -F "native-code: 'arm64-v8a'" /tmp/manifest
+analyzer="$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer"
+"$analyzer" manifest application-id "$apk" | grep -Fx 'com.woodlandwhitt.poirix'
+unzip -Z1 "$apk" > /tmp/contents
+grep -Fx 'lib/arm64-v8a/libgodot_android.so' /tmp/contents
+grep -Fx 'assets/game.gdc' /tmp/contents
 if grep -E 'SCRIPT ERROR|Parse Error|SHADER ERROR' /tmp/{export,import,play}.log; then exit 1; fi
 (cd build && sha256sum Poirix.apk > SHA256SUMS)
 timeout 100 xvfb-run -a godot --audio-driver Dummy --rendering-method gl_compatibility -- --photo 2>&1 | tee /tmp/render.log
