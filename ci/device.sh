@@ -19,6 +19,9 @@ timeout 10 adb shell getprop sys.boot_completed | grep -q 1
 adb shell input keyevent 82
 adb shell wm size 720x1280
 adb shell wm density 280
+adb shell settings put system accelerometer_rotation 0
+adb shell settings put system user_rotation 1
+sleep 4
 adb shell getprop ro.product.cpu.abilist
 timeout 50 adb install build/Poirix.apk
 pkg=com.woodlandwhitt.poirix
