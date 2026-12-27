@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Fetch official Godot and Android templates
         run: |
           set -eu
@@ -34,11 +34,17 @@ jobs:
           mv templates ~/.local/share/godot/export_templates/4.9.dev1
           ls "$ANDROID_HOME/build-tools"
       - name: Build and verify ARM64
-        if: hashFiles('project.godot') != ''
         run: bash ci/android.sh
-      - uses: actions/upload-artifact@v4
-        if: hashFiles('project.godot') != ''
+      - uses: actions/upload-artifact@v6
         with:
           name: Poirix-Android
           path: build/
           if-no-files-found: error
+      - name: Android virtual device smoke test
+        run: bash ci/device.sh
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: Android-test
+          path: device/
+          if-no-files-found: ignore
