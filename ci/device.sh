@@ -1,21 +1,28 @@
 set -eu
 mkdir -p device
 export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
-image='system-images;android-34;google_apis;x86_64'
-sdkmanager "emulator" "$image" >/dev/null
-echo no | avdmanager create avd --name Harbor -k "$image" --device pixel_6
-if [[ -e /dev/kvm ]]; then sudo chown "$USER" /dev/kvm; fi
-emulator -avd Harbor -no-window -no-snapshot -no-boot-anim -no-audio -gpu swiftshader -camera-back none -camera-front none > /tmp/emulator.log 2>&1 &
+adb start-server
+emulator -avd Harbor -no-window -no-snapshot -no-boot-anim -no-audio -gpu swiftshader_indirect -memory 3072 -cores 2 -skin 720x1280 -camera-back none > device/boot.log 2>&1 &
 pid=$!
-trap 'tail -20 /tmp/emulator.log; adb logcat -d -s godot Godot AndroidRuntime > device/game.log; kill "$pid" || true' EXIT
-timeout 190 bash -c 'adb wait-for-device; until adb shell getprop sys.boot_completed | grep -q 1; do sleep 3; done'
+function finish_test() {
+  tail -30 device/boot.log
+  timeout 10 adb logcat -d -s godot Godot AndroidRuntime > device/game.log || true
+  kill "$pid" || true
+}
+trap finish_test EXIT
+for tick in {1..68}; do
+  if ! kill -0 "$pid" 2>/dev/null; then exit 1; fi
+  if timeout 4 adb shell getprop sys.boot_completed 2>/dev/null | grep -q 1; then break; fi
+  sleep 2
+done
+timeout 10 adb shell getprop sys.boot_completed | grep -q 1
 adb shell input keyevent 82
 adb shell wm size 720x1280
 adb shell wm density 280
 adb shell getprop ro.product.cpu.abilist
 timeout 50 adb install build/Poirix.apk
 pkg=com.woodlandwhitt.poirix
-timeout 30 adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1
+timeout 25 adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p "$pkg"
 sleep 17
 capture(){
   adb exec-out screencap -p > "device/$1.png"

@@ -40,11 +40,34 @@ jobs:
           name: Poirix-Android
           path: build/
           if-no-files-found: error
-      - name: Android virtual device smoke test
-        run: bash ci/device.sh
+  device:
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v6
+        with:
+          name: Poirix-Android
+          path: build
+      - name: Prepare Android 14 virtual device
+        run: |
+          sudo chown "$USER" /dev/kvm
+          export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          image='system-images;android-34;google_apis;x86_64'
+          timeout 150 sdkmanager "emulator" "$image" > sdk.log
+          echo no | avdmanager create avd -f -n Harbor -k "$image"
+          emulator -accel-check || true
+      - name: Install and play through touch input
+        timeout-minutes: 5
+        run: timeout 270 bash ci/device.sh
       - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: Android-test
-          path: device/
+          path: |
+            device/
+            sdk.log
           if-no-files-found: ignore
