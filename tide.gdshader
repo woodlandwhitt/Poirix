@@ -19,9 +19,9 @@ void fragment(){
 	vec3 refl=reflect(-v,n);
 	float sun=pow(max(0.,dot(refl,normalize(vec3(-.55,.26,-1.)))),110.);
 	float froth=1.-smoothstep(.12,1.12,abs(shore+h*4.+sin(p.x*3.0+p.y*2.+TIME)*.13));
-	vec3 sea=mix(vec3(.03,.39,.40),vec3(.014,.15,.22),smoothstep(.1,6.,shore));
-	ALBEDO=mix(sea,vec3(.67,.83,.87),fr*.74)+froth*.48;
-	EMISSION=vec3(1.,.62,.27)*sun*1.8;
+	vec3 sea=mix(vec3(.025,.34,.36),vec3(.014,.15,.22),smoothstep(.1,6.,shore));
+	ALBEDO=mix(sea,vec3(.35,.54,.63),fr*.74)+froth*.48;
+	EMISSION=vec3(1.,.62,.27)*sun*1.15+vec3(.01,.07,.08);
 	NORMAL=normalize((VIEW_MATRIX*vec4(n,0.)).xyz);
-	ROUGHNESS=.23;
+	ROUGHNESS=.38;
 }

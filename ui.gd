@@ -5,8 +5,8 @@ const PAPER=Color("f5f6ed")
 const AQUA=Color("77f4dc")
 const BASE=Color("071a26ee")
 const DIM=Color("b4ccc9")
-const ROLES=["Span","Guard","Bolt","Drop"]
-const HELP=["Lay a 16 m path. Draw from left to right.","Raise a solid wall to block enemy fire.","Launch a solid shot. Tap FIRE to reuse it.","Drop a physical object into the world."]
+const ROLES=["Span","Guard","Bolt","Drop","Fly","Drone"]
+const HELP=["Lay a 16 m path. Draw from left to right.","Raise a solid wall to block enemy fire.","Launch a solid shot. Tap FIRE to reuse it.","Drop a physical object into the world.","Ride your sketch. Look up and move to climb.","A flying ally that fires at nearby eyes."]
 var game
 var home
 var hud
@@ -33,13 +33,9 @@ var mode_buttons=[]
 var resume
 var sound
 var quality
-var title
 var shape
 var book_frame
 var page_info
-var mode_label
-var banner
-var message
 var best
 
 func rect(parent,pos,s):
@@ -126,10 +122,10 @@ func setup(g):
 	tag=label(info,"",Vector2(20,8),Vector2(465,30),17,AQUA)
 	goal=label(info,"",Vector2(20,40),Vector2(465,40),22)
 	health=label(hud,"",Vector2(64,125),Vector2(480,40),22,GOLD)
-	reticle=label(hud,"＋",Vector2.ZERO,Vector2(44,44),29,PAPER,1)
+	reticle=label(hud,"+",Vector2.ZERO,Vector2(44,44),29,PAPER,1)
 	compass=label(hud,"",Vector2.ZERO,Vector2(220,55),19,GOLD,1)
 	compass.add_theme_constant_override("outline_size",5)
-	caption=label(hud,"",Vector2.ZERO,Vector2(660,100),23,PAPER,1)
+	caption=label(hud,"",Vector2.ZERO,Vector2(538,94),21,PAPER,1)
 	caption.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	caption.add_theme_constant_override("outline_size",6)
 	caption.add_theme_color_override("font_outline_color",Color("09111b"))
@@ -156,8 +152,8 @@ func setup(g):
 	pad.position=Vector2(28,93)
 	pad.size=Vector2(704,434)
 	pad.changed.connect(update_preview)
-	for i in 4:
-		knobs.append(button(f,ROLES[i],Vector2(753+(i%2)*194,93+floor(i/2.0)*73),Vector2(183,63),select.bind(i)))
+	for i in 6:
+		knobs.append(button(f,ROLES[i],Vector2(753+(i%3)*128,93+floor(i/3.0)*73),Vector2(119,63),select.bind(i)))
 	var holder=SubViewportContainer.new()
 	f.add_child(holder)
 	holder.position=Vector2(754,250)
@@ -195,7 +191,7 @@ func layout():
 	home.get_child(0).position.y=(s.y-626)/2
 	best.position=s-Vector2(456,74)
 	reticle.position=s/2-Vector2(22,22)
-	caption.position=Vector2((s.x-660)/2,s.y-165)
+	caption.position=Vector2((s.x-538)/2,s.y-190)
 	wheel.position=Vector2(78,s.y-246)
 	controls[0].position=Vector2(s.x-122,28)
 	controls[1].position=s-Vector2(171,293)
@@ -215,7 +211,7 @@ func auto_role():
 
 func select(i):
 	role=i
-	for j in 4:
+	for j in 6:
 		knobs[j].add_theme_stylebox_override("normal",skin(Color("23635e") if i==j else BASE,AQUA if i==j else Color("537272")))
 	tip.text=HELP[i]
 	update_preview()
@@ -228,7 +224,7 @@ func update_preview():
 	if paths.is_empty(): return
 	shape=Page.form(paths,role,game.coast.ink,true)
 	spin.add_child(shape)
-	shape.scale=Vector3.ONE*[.35,.89,3.6,1.8][role]
+	shape.scale=Vector3.ONE*[.35,.89,3.6,1.8,.78,2.5][role]
 
 func _process(delta):
 	if book and book.visible: spin.rotation.y=sin(Time.get_ticks_msec()*.0015)*.91

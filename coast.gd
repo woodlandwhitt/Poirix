@@ -1,10 +1,11 @@
 extends Node3D
 var rng=RandomNumberGenerator.new()
+var land_mat
+var pine_mesh
+var grass_mesh
 var grain:NoiseTexture2D
-var mats={}
 var sun
 var lantern
-var eyes=[]
 var groups={}
 var stone
 var ink
@@ -17,7 +18,6 @@ var wall
 var rock
 var sky_env
 var light_house=Vector3(0,0,-26)
-var green=Color("6bffea")
 
 func material(col,rough=.74,metallic=0.0,lit=0.0,scale_uv=0.0):
 	var mat=StandardMaterial3D.new()
@@ -35,7 +35,7 @@ func material(col,rough=.74,metallic=0.0,lit=0.0,scale_uv=0.0):
 		mat.uv1_world_triplanar=true
 		mat.normal_enabled=true
 		mat.normal_texture=normal_map
-		mat.normal_scale=.55
+		mat.normal_scale=.26
 	return mat
 
 var normal_map
@@ -44,10 +44,12 @@ func terrain():
 	grain=NoiseTexture2D.new()
 	var noise=FastNoiseLite.new()
 	noise.noise_type=FastNoiseLite.TYPE_SIMPLEX_SMOOTH
-	noise.frequency=.012
+	noise.frequency=.024
 	noise.fractal_octaves=6
 	grain.noise=noise
 	grain.seamless=true
+	grain.color_ramp=Gradient.new()
+	grain.color_ramp.colors=PackedColorArray([Color(.34,.34,.34),Color(.96,.96,.96)])
 	normal_map=NoiseTexture2D.new()
 	normal_map.noise=noise
 	normal_map.seamless=true
@@ -60,21 +62,23 @@ func terrain():
 	shader.shader=preload("res://sky.gdshader")
 	shader.set_shader_parameter("grain",grain)
 	sky_env.sky.sky_material=shader
+	sky_env.sky.radiance_size=Sky.RADIANCE_SIZE_128
 	sky_env.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
-	sky_env.ambient_light_color=Color("c4dfef")
-	sky_env.ambient_light_energy=.59
+	sky_env.ambient_light_color=Color("b2ccf3")
+	sky_env.ambient_light_energy=.44
 	sky_env.fog_enabled=true
-	sky_env.fog_density=.006
-	sky_env.fog_light_color=Color("d5dce0")
-	sky_env.fog_sun_scatter=.25
+	sky_env.fog_sky_affect=.05
+	sky_env.fog_density=.0074
+	sky_env.fog_light_color=Color("94b4c5")
+	sky_env.fog_sun_scatter=.06
 	var env=WorldEnvironment.new()
 	env.environment=sky_env
 	add_child(env)
 	sun=DirectionalLight3D.new()
 	add_child(sun)
-	sun.rotation_degrees=Vector3(-24,29,0)
+	sun.rotation_degrees=Vector3(-22,-29,0)
 	sun.light_color=Color("ffdeb2")
-	sun.light_energy=1.65
+	sun.light_energy=1.01
 	sun.shadow_enabled=true
 	sun.directional_shadow_max_distance=52
 	sun.directional_shadow_mode=DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
@@ -85,12 +89,13 @@ func terrain():
 	var wet=ShaderMaterial.new()
 	wet.shader=preload("res://tide.gdshader")
 	mesh_at(self,sea,Vector3(0,-.73,0),wet)
-	stone=material("a6a398",.82,0,0,.48)
-	wood=material("bf8258",.74,0,0,.65)
+	stone=material("747976",.82,0,0,.48)
+	wood=material("995b38",.79,0,0,.65)
+	wood.uv1_scale=Vector3(.09,.78,1.14)
 	metal=material("6a8995",.29,.68,0,.45)
 	ink=material("52ebd7",.24,.46,.28,.8)
 	amber=material("ffad4e",.31,.15,1.35)
-	sand=material("e2cc96",.86,0,0,.24)
+	sand=material("b9af81",.86,0,0,.24)
 	roof=material("b94d39",.8,0,0,.32)
 	wall=material("fff5da",.73,0,0,.36)
 	rock=SphereMesh.new()
@@ -98,14 +103,15 @@ func terrain():
 	rock.rings=5
 	rock.radius=1
 	rock.height=2
-	for i in range(38):
-		var a=i*2.4
-		var dist=rng.randf_range(62,127)
-		var p=Vector3(cos(a)*dist,-6,sin(a)*dist)
-		var h=rng.randf_range(11,36)
-		batch("cliffs",rock,stone,p,Vector3(17,h,17),a)
-		for j in range(7):
-			batch("cliffs",rock,stone,p+Vector3(rng.randf_range(-17,17),-2,rng.randf_range(-12,12)),Vector3(8,h*rng.randf_range(.43,1.29),10),a+j)
+	var foliage=preload("res://foliage.gd").new()
+	land_mat=material("ffffff",.92)
+	land_mat.cull_mode=BaseMaterial3D.CULL_DISABLED
+	land_mat.vertex_color_use_as_albedo=true
+	land_mat.vertex_color_is_srgb=true
+	pine_mesh=foliage.tree()
+	grass_mesh=foliage.grass()
+	var horizon=mesh_at(self,foliage.ridge(),Vector3.ZERO,land_mat)
+	horizon.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for z in [20,-17]:
 		var island=cylinder(self,Vector3(0,-1.12,z),15,16,2.24,sand,96)
 		var hull=CylinderShape3D.new()
@@ -117,7 +123,7 @@ func terrain():
 		cottage(place)
 	for z in [6,-3]:
 		for i in range(10):
-			box(self,Vector3(0,-.049,z+sign(z)*i*.41),Vector3(4,.12,.39),wood)
+			box(self,Vector3(0,-.049,z+sign(z)*i*.41),Vector3(4,.12,.375),wood)
 		for x in [-2,2]:
 			for i in range(3):
 				cylinder(self,Vector3(x,0,z+sign(z)*1.9*i),.12,.15,1.55,wood)
@@ -138,14 +144,8 @@ func terrain():
 	groups.clear()
 
 func plant(z):
-	var leaf=material("41674c",.99)
-	var tuft=material("888343",.98)
 	var trunk=CylinderMesh.new()
 	trunk.radial_segments=7
-	var pine=CylinderMesh.new()
-	pine.radial_segments=8
-	pine.top_radius=0
-	pine.bottom_radius=1
 	for i in 130:
 		var a=rng.randf_range(-PI,PI)
 		var r=rng.randf_range(14.6,15.45)
@@ -153,19 +153,17 @@ func plant(z):
 		if abs(p.x)<3: continue
 		var s=rng.randf_range(.25,1.25)
 		batch("boulders",rock,stone,p,Vector3(s,s*.84,s*1.35),a)
-	for i in 1700:
+	for i in 1650:
 		var p=Vector3(rng.randf_range(-14,14),0,rng.randf_range(-14,14))
 		if p.length()>14.45 or abs(p.x)<2.8: continue
 		p.z+=z
 		if i<55 and abs(p.x)>5 and (abs(p.x)>10 or abs(p.z-z)>6):
 			var h=rng.randf_range(3.5,8)
 			batch("trees",trunk,wood,p+Vector3.UP*h*.34,Vector3(.43,h*.34,.43),0)
-			for k in range(4):
-				var w=h*(.24-k*.034)
-				batch("pine",pine,leaf,p+Vector3.UP*h*(.41+k*.14),Vector3(w,h*.22,w),h+k)
+			batch("pine",pine_mesh,land_mat,p,Vector3.ONE*h,h)
 		else:
-			var h=rng.randf_range(.07,.36)
-			batch("grass",pine,tuft,p+Vector3.UP*h*.64,Vector3(.087,h,.064),h*32)
+			var h=rng.randf_range(.12,.46)
+			batch("grass",grass_mesh,land_mat,p,Vector3.ONE*h,h*32)
 
 func batch(key,mesh,mat,p,s,a):
 	if !groups.has(key): groups[key]=[mesh,mat,[]]

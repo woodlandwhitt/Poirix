@@ -75,7 +75,7 @@ func contours():
 
 static func form(polys,role:int,mat:Material,preview=false):
 	var obj
-	if role>=2 and !preview:
+	if role in [2,3] and !preview:
 		obj=RigidBody3D.new()
 		obj.continuous_cd=true
 		obj.mass=2.3 if role==2 else 7.0
@@ -83,8 +83,8 @@ static func form(polys,role:int,mat:Material,preview=false):
 		obj.max_contacts_reported=3
 	else: obj=StaticBody3D.new()
 	var extent=0.0
-	var depth=[0.22,0.24,0.16,0.45][role]
-	var length=[16.0,3.6,0.85,1.8][role]
+	var depth=[0.22,0.24,0.16,0.45,0.16,0.16][role]
+	var length=[16.0,3.6,0.85,1.8,4.2,1.25][role]
 	var st=SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	st.set_smooth_group(-1)
@@ -118,7 +118,7 @@ static func form(polys,role:int,mat:Material,preview=false):
 			vertex(st,a,low)
 			vertex(st,a,high)
 			vertex(st,b,high)
-		if !preview:
+		if !preview and role<4:
 			var c=CollisionPolygon3D.new()
 			c.polygon=poly
 			c.depth=depth

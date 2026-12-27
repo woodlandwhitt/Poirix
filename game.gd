@@ -26,6 +26,9 @@ var hazards=[]
 var made=[]
 var shots=[]
 var ammo=[]
+var wings
+var drone
+var reload_time=0.0
 var aim
 var checkpoint=Vector3(0,1,13)
 var move_id=-1
@@ -36,7 +39,6 @@ var clock=0.0
 var cooldown=0.0
 var msg_time=0.0
 var invuln=0.0
-var fps_time=0.0
 var shake=0.0
 var quality=0
 var muted=false
@@ -49,7 +51,7 @@ var dark
 var outline
 var target=Vector3.ZERO
 var sway=0.0
-var spawned=0
+
 var avatar_height=1.56
 
 func _ready():
@@ -238,12 +240,13 @@ func begin(which,restore=false):
 	people.clear()
 	shots.clear()
 	ammo.clear()
+	wings=null
+	drone=null
 	ui.pad.undo(true)
 	mode=which
 	hp=100
 	wave=0
 	kills=0
-	spawned=0
 	saved=0
 	won=false
 	checkpoint=Vector3(0,.3,13)
@@ -346,7 +349,6 @@ func spawn_boss():
 	for e in enemies: e.queue_free()
 	enemies.clear()
 	enemy(Vector3(0,2.45,-21),true)
-	spawned=1
 
 func open_book():
 	if !playing: return
@@ -365,9 +367,15 @@ func close_book():
 	get_tree().paused=false
 
 func create_shape(paths,role):
-	var obj=Ink.form(paths,role,[coast.wood,coast.metal,coast.ink,coast.stone][role])
+	var obj=Ink.form(paths,role,[coast.wood,coast.metal,coast.ink,coast.stone,outline,coast.ink][role])
 	game_nodes.add_child(obj)
 	if role!=2:
+		if role==4 and is_instance_valid(wings):
+			made.erase(wings)
+			wings.queue_free()
+		if role==5 and is_instance_valid(drone):
+			made.erase(drone)
+			drone.queue_free()
 		if made.size()>=20: made.pop_front().queue_free()
 		made.append(obj)
 		if role<2:
@@ -390,7 +398,16 @@ func cast():
 		say("Bolt equipped. Tap FIRE to cast it again.")
 	else:
 		var obj=create_shape(paths,role)
-		if role==0:
+		if role==4:
+			wings=obj
+			player.velocity.y=5.5
+			wings.position=player.position
+			say("Look up and move forward to climb. Tap LAND to drop.",4)
+		elif role==5:
+			drone=obj
+			drone.position=camera.global_position+player.basis.x*1.4
+			say("Drone deployed. It will target nearby eyes.",3.5)
+		elif role==0:
 			var start=player.position
 			if abs(start.x)<3.6 and start.z>4 and start.z<16.5:
 				start=Vector3(0,0,10)
@@ -416,7 +433,12 @@ func erase():
 		say("Last creation erased.",2)
 
 func jump():
-	if player.is_on_floor(): player.velocity.y=6.2
+	if is_instance_valid(wings):
+		made.erase(wings)
+		wings.queue_free()
+		wings=null
+		player.velocity.y=0
+	elif player.is_on_floor(): player.velocity.y=6.2
 
 func shoot():
 	if cooldown>0 or !playing: return
@@ -430,8 +452,13 @@ func shoot():
 			f=dir if best>.995 else f
 			aim=e
 	if best>.884: f=(aim.position-camera.global_position).normalized()
+	launch(camera.global_position+f*.77,f,!ammo.is_empty())
+	sound_at("shot",camera.global_position)
+	shake=.035
+
+func launch(origin,f,custom):
 	var ball
-	if ammo.is_empty():
+	if !custom:
 		ball=RigidBody3D.new()
 		game_nodes.add_child(ball)
 		ball.continuous_cd=true
@@ -445,15 +472,13 @@ func shoot():
 	else:
 		ball=create_shape(ammo,2)
 		ball.basis=camera.global_basis
-	ball.position=camera.global_position+f*.77
+	ball.position=origin
 	ball.add_collision_exception_with(player)
 	ball.gravity_scale=.025
 	ball.linear_velocity=f*33
-	ball.body_entered.connect(impact.bind(ball,1 if ammo.is_empty() else 3))
+	ball.body_entered.connect(impact.bind(ball,3 if custom else 1))
 	ball.set_meta("ttl",2.2)
 	shots.append(ball)
-	sound_at("shot",camera.global_position)
-	shake=.035
 
 func impact(other,ball,damage):
 	if ball.is_queued_for_deletion(): return
@@ -500,7 +525,7 @@ func hurt(amount):
 			hp=100
 			invuln=3
 			say("The tide brought you back.")
-		
+
 func battle(dt):
 	for e in enemies:
 		var boss=e.get_meta("boss")
@@ -584,7 +609,7 @@ func refresh():
 			target=PEOPLE[i]+Vector3.UP*2.9
 			ui.goal.text="Reach "+NAMES[i]+"    /    %d of 2 safe"%int(saved>0)
 			if player.position.z>4 and made.is_empty():
-				ui.goal.text="DRAW a wide span across the water"
+				ui.goal.text="DRAW a span or fly across the water"
 				target=Vector3(0,1,5)
 			if player.position.distance_to(PEOPLE[i])<3.6:
 				ui.action.text="Rescue "+NAMES[i]
@@ -604,8 +629,8 @@ func refresh():
 	var arrow="◆  "
 	if camera.is_position_behind(target):
 		pos=Vector2(size.x if camera.to_local(target).x>0 else 0.0,size.y/2)
-	if pos.x<100: arrow="◀   "
-	if pos.x>size.x-100: arrow="▶   "
+	if pos.x<100: arrow="<   "
+	if pos.x>size.x-100: arrow=">   "
 	ui.compass.position=(pos-Vector2(110,78)).clamp(Vector2(2,118),size-Vector2(222,200))
 	ui.compass.text=arrow+str(dist)+" m"
 	ui.compass.visible=!ui.action.visible
@@ -662,8 +687,34 @@ func _physics_process(dt):
 	var vel=player.basis*Vector3(drive.x,0,drive.y)*5.1
 	player.velocity.x=move_toward(player.velocity.x,vel.x,dt*28)
 	player.velocity.z=move_toward(player.velocity.z,vel.z,dt*28)
-	player.velocity.y-=dt*15
+	ui.controls[1].text="LAND" if is_instance_valid(wings) else "JUMP"
+	if is_instance_valid(wings):
+		var climb=-drive.y*sin(camera.rotation.x)*8.0
+		var lift=clampf(3.0-player.position.y,0.,2.)*2.2
+		player.velocity.y=move_toward(player.velocity.y,clampf(climb+lift,-player.position.y,16-player.position.y),dt*14)
+		if Vector2(player.position.x,player.position.z).length()>40:
+			player.velocity.x=-player.position.x*.16
+			player.velocity.z=-player.position.z*.16
+		wings.position=player.position+Vector3.DOWN*.06
+		wings.basis=player.basis*Basis(Vector3.RIGHT,-PI/2)
+	else: player.velocity.y-=dt*15
 	player.move_and_slide()
+	if is_instance_valid(drone):
+		var pos=camera.global_position+player.basis*Vector3(1.63,.53+sin(clock*3)*.18,-1.62)
+		drone.position=drone.position.lerp(pos,minf(dt*5.2,1.))
+		drone.basis=player.basis*Basis(Vector3.UP,clock)
+		reload_time-=dt
+		if reload_time<=0:
+			var enemy_target=null
+			var distance=13.
+			for e in enemies:
+				if e.position.distance_to(drone.position)<distance:
+					distance=e.position.distance_to(drone.position)
+					enemy_target=e
+			if enemy_target:
+				launch(drone.position,drone.position.direction_to(enemy_target.position),false)
+				sound_at("shot",drone.position)
+				reload_time=1.42
 	if player.position.y<-.95:
 		player.position=checkpoint
 		player.velocity=Vector3.ZERO
@@ -673,7 +724,7 @@ func _physics_process(dt):
 		sway+=dt*drive.length()*10.5
 		if floor(sway/PI)>floor(old/PI): sound_at("step",player.position)
 	camera.position.y=avatar_height+.024*sin(sway)+rng.randf_range(-shake,shake)
-	hand.position=Vector3(.34+sin(sway*.5)*.018,-.29+cos(sway)*.014,-.48+cooldown*.2)
+	hand.position=Vector3(.41+sin(sway*.5)*.018,-.355+cos(sway)*.014,-.48+cooldown*.2)
 	battle(dt)
 	for npc in people:
 		if npc.visible and npc.position.distance_to(player.position)>.2:
@@ -728,12 +779,15 @@ func checks():
 	interact()
 	if !won: return fail("beacon")
 	begin(1)
-	for i in [1,3]:
+	for i in [1,3,4,5]:
 		open_book()
 		scribble()
 		ui.select(i)
 		cast()
-	if made.size()!=2: return fail("sandbox")
+	for j in 45: await get_tree().physics_frame
+	if made.size()!=4 or player.position.y<1.0: return fail("flight")
+	jump()
+	if wings!=null or made.size()!=3: return fail("landing")
 	begin(2)
 	if wave!=1 or enemies.size()!=2: return fail("arena")
 	print("POIRIX PASS")
