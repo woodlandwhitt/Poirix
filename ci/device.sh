@@ -2,11 +2,11 @@ set -eu
 mkdir -p device
 export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
 adb start-server
-emulator -avd Harbor -no-window -no-snapshot -no-boot-anim -no-audio -gpu swiftshader_indirect -memory 3072 -cores 2 -skin 720x1280 -camera-back none > device/boot.log 2>&1 &
+emulator -avd Harbor -no-window -no-snapshot -no-boot-anim -no-audio -gpu swiftshader -memory 3072 -cores 2 -skin 720x1280 -camera-back none > device/boot.log 2>&1 &
 pid=$!
 function finish_test() {
   tail -30 device/boot.log
-  timeout 10 adb logcat -d -s godot Godot AndroidRuntime > device/game.log || true
+  timeout 10 adb logcat -d -s godot Godot AndroidRuntime DEBUG Vulkan vulkan > device/game.log || true
   kill "$pid" || true
 }
 trap finish_test EXIT
@@ -25,8 +25,8 @@ sleep 4
 adb shell getprop ro.product.cpu.abilist
 timeout 50 adb install build/Poirix.apk
 pkg=com.woodlandwhitt.poirix
-timeout 25 adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p "$pkg"
-sleep 28
+timeout 50 adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p "$pkg"
+sleep 36
 capture(){
   adb exec-out screencap -p > "device/$1.png"
   adb shell pidof "$pkg"

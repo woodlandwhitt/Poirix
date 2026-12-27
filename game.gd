@@ -185,7 +185,7 @@ func pause_game():
 	ui.hud.hide()
 	ui.resume.visible=live or config.has_section("story")
 	ui.resume.text="Resume" if live else "Continue story"
-	ui.best.text="ARENA BEST   /   %d     •     BUILD 03"%record
+	ui.best.text="ARENA BEST   /   %d     •     BUILD 04"%record
 	get_tree().paused=true
 	process_mode=Node.PROCESS_MODE_ALWAYS
 	game_nodes.process_mode=Node.PROCESS_MODE_PAUSABLE
