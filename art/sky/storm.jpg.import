@@ -3,30 +3,28 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b1u1vdgwgppkw"
-path.bptc="res://.godot/imported/storm.jpg-b779ee9cc47a4a991bfa2ee70afa542f.bptc.ctex"
-path.astc="res://.godot/imported/storm.jpg-b779ee9cc47a4a991bfa2ee70afa542f.astc.ctex"
+path="res://.godot/imported/storm.jpg-b779ee9cc47a4a991bfa2ee70afa542f.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://art/sky/storm.jpg"
-dest_files=["res://.godot/imported/storm.jpg-b779ee9cc47a4a991bfa2ee70afa542f.bptc.ctex", "res://.godot/imported/storm.jpg-b779ee9cc47a4a991bfa2ee70afa542f.astc.ctex"]
+dest_files=["res://.godot/imported/storm.jpg-b779ee9cc47a4a991bfa2ee70afa542f.ctex"]
 
 [params]
 
-compress/mode=2
-compress/high_quality=true
+compress/mode=1
+compress/high_quality=false
 compress/high_quality_mode=0
-compress/lossy_quality=0.7
+compress/lossy_quality=0.93
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5

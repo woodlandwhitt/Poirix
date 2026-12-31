@@ -101,7 +101,8 @@ def drift(who):
     # The renderer sets its faces down a hair away from the photograph: line them up.
     F=f"{ROOT}/art/people/faces.json"; J=json.load(open(F)); r=J[who]; b=cv2.imread(f"{ROOT}/art/people/{who}.webp",cv2.IMREAD_UNCHANGED)[...,:3]; H,W=b.shape[:2]; Y,X=np.mgrid[0:n,0:n].astype(np.float32)
     B=cv2.remap(b,((r[0]+(X+.5)/n*r[2])*W-.5).astype(np.float32),((r[1]+(Y+.5)/n*r[3])*H-.5).astype(np.float32),cv2.INTER_LINEAR); d=np.median(dis.calc(g(B,1),g(K[0],1),None)[90:330,100:290].reshape(-1,2),0); r[0]=round(float(r[0]-d[0]/n*r[2]),5); r[1]=round(float(r[1]-d[1]/n*r[3]),5); json.dump(J,open(F,"w")); print(who,"set down",d.round(2))
-def keys(who,count=16):
+def keys(who):
+    count=10 if who in ("bess","hobb","ilka","dunmore") else 16
     im=cv2.cvtColor(cv2.imread(f"{PO}/{who}_2x.png"),cv2.COLOR_BGR2RGB); al=cv2.imread(f"{ROOT}/art/people/{who}.webp",cv2.IMREAD_UNCHANGED)[...,3].astype(float)/255; h,w=im.shape[:2]; c,s,L=find(im,al); C=crop(im,c,s,512)
     x=(cv2.resize(C,(256,256),interpolation=cv2.INTER_AREA).astype(np.float32)/255).transpose(2,0,1)[None]; out=dict(zip(("pitch","yaw","roll","t","exp","scale","kp"),net('motion_extractor',image=x))); fs=net('appearance_extractor',image=x)[0]
     R=turn(*(float(deg(out[k])[0]) for k in ("pitch","yaw","roll"))); sc=float(out['scale'].ravel()[0]); kp=out['kp'].reshape(21,3); ex=out['exp'].reshape(21,3); t=out['t'].ravel()
@@ -116,7 +117,7 @@ def keys(who,count=16):
     K=np.array(K); W=fit(D,K); print(who,len(D),"frames; left over",round(float(np.sqrt((((D-W@K)*WGT)**2).sum(1).mean())/np.sqrt(((D*WGT)**2).sum(1).mean())),3),flush=True)
     eye=np.asarray(CFG['delta_eye_arr']); shut=eye[np.argmax((eye**2).sum(1))]; E=np.zeros((21,3)); E[EYE]=1; faces=[]
     for i,d in enumerate([np.zeros(63),shut*E.ravel()]+list(K)): faces.append(render(d)); print('  face',i,flush=True)
-    n=384; at=np.zeros((n*3,n*6,3),np.uint8)
+    n=384; at=np.zeros((n*3,n*6,3),np.uint8); faces+=[faces[0]]*(18-len(faces))
     for i,q in enumerate(faces): y,xx=divmod(i,6); at[y*n:(y+1)*n,xx*n:(xx+1)*n]=cv2.resize(q,(n,n),interpolation=cv2.INTER_AREA)
     cv2.imwrite(f"{ROOT}/art/people/{who}_keys.webp",cv2.cvtColor(at,cv2.COLOR_RGB2BGR),[cv2.IMWRITE_WEBP_QUALITY,92])
     F=f"{ROOT}/art/people/faces.json"; J=json.load(open(F)) if os.path.exists(F) else {}; J[who]=[round(float(v),5) for v in ((c[0]-s/2)/w,(c[1]-s/2)/h,s/w,s/h)]+[round(float(L[:,1].max()/h),5)]+hem(who); json.dump(J,open(F,"w")); drift(who)

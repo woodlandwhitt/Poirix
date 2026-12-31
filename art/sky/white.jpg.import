@@ -3,30 +3,28 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bct1221eq1kgy"
-path.bptc="res://.godot/imported/white.jpg-937fdaf1c94b9f85ba2efc972bc9d93a.bptc.ctex"
-path.astc="res://.godot/imported/white.jpg-937fdaf1c94b9f85ba2efc972bc9d93a.astc.ctex"
+path="res://.godot/imported/white.jpg-937fdaf1c94b9f85ba2efc972bc9d93a.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://art/sky/white.jpg"
-dest_files=["res://.godot/imported/white.jpg-937fdaf1c94b9f85ba2efc972bc9d93a.bptc.ctex", "res://.godot/imported/white.jpg-937fdaf1c94b9f85ba2efc972bc9d93a.astc.ctex"]
+dest_files=["res://.godot/imported/white.jpg-937fdaf1c94b9f85ba2efc972bc9d93a.ctex"]
 
 [params]
 
-compress/mode=2
-compress/high_quality=true
+compress/mode=1
+compress/high_quality=false
 compress/high_quality_mode=0
-compress/lossy_quality=0.7
+compress/lossy_quality=0.93
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5
