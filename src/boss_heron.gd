@@ -16,7 +16,6 @@ var blow := 0.0
 var bones: Array = []
 var quills: Array = []
 var tips: Array = []
-var eye_mat: StandardMaterial3D
 var dust: GPUParticles3D
 
 func build() -> void:
@@ -42,6 +41,8 @@ func build() -> void:
 		var n := Vector3(cos(a), sin(a), -0.2).normalized()
 		_feather(body, p, (Vector3(0, -0.35, -1.0) + n * 0.28).normalized(), n, randf_range(1.0, 1.7), 0.34, plume if randf() > 0.25 else dark)
 	for i in 11: _feather(body, Vector3((i - 5) * 0.14, 0.1, -2.4), Vector3((i - 5) * 0.09, -0.12, -1.0).normalized(), Vector3.UP, 2.7, 0.42, dark)
+	var pale := Kit.shader("feather", {"plume": load("res://art/tex/plume.webp"), "tint": Color(0.92, 0.90, 0.86)})
+	var skin := Kit.plain(Color(0.085, 0.095, 0.125), 0.9)
 	# Neck: a chain that can be folded or flung.
 	var p := Vector3(0, 0.6, 1.9)
 	var on: Node3D = body
@@ -51,30 +52,56 @@ func build() -> void:
 		j.position = p if i == 0 else Vector3(0, 0, 0.86)
 		neck.append(j)
 		var th := lerpf(0.5, 0.26, i / 6.0)
-		rock("dead_tree_trunk", j, Vector3(0, 0, 0.43), Vector3(th, th, 1.15), Vector3(0, PI / 2, 0))
-		for k in 9:
-			var a := TAU * k / 9.0 + i
-			var n := Vector3(cos(a), sin(a), 0)
-			_feather(j, n * th * 0.45 + Vector3(0, 0, 0.7), (Vector3(0, 0, -1) + n * 0.25).normalized(), n, 1.0, 0.24, plume if k % 3 else dark)
+		rock("dead_tree_trunk", j, Vector3(0, 0, 0.43), Vector3(th, th, 1.0) * 0.8, Vector3(0, PI / 2, 0))
+		Kit.add(j, SphereMesh.new(), Vector3.ZERO, skin).scale = Vector3.ONE * th * 0.86
+		var sleeve := Kit.pole(j, Vector3(0, 0, 0.43), th * 0.36, th * 0.43, 0.92, skin, false, 12)
+		sleeve.rotation.x = PI / 2
+		for r in 3:
+			for k in 12:
+				var a := TAU * (k + r * 0.5) / 12.0 + i
+				var n := Vector3(cos(a), sin(a), 0)
+				# Pale down the front of the throat, with a broken dark stripe.
+				var m := pale if sin(a) < -0.35 else plume
+				if sin(a) < -0.82 and (k + i) % 2: m = dark
+				_feather(j, n * th * 0.42 + Vector3(0, 0, 0.18 + r * 0.29), (Vector3(0, 0, -1) + n * 0.17).normalized(), n, 0.72, 0.22, m)
 		on = j
 	on.add_child(head)
 	head.position = Vector3(0, 0, 0.86)
-	rock("boulder_01", head, Vector3(0, 0.05, 0.25), Vector3(0.62, 0.6, 1.0), Vector3(0, 1.0, 0), null)
-	var horn := Kit.surface("slate_floor_02", 0.9, Color(0.85, 0.74, 0.55), 0.7)
+	var skull := Kit.add(head, SphereMesh.new(), Vector3(0, 0.05, 0.22), skin)
+	skull.scale = Vector3(0.52, 0.56, 1.20)
+	var horn := StandardMaterial3D.new()
+	horn.vertex_color_use_as_albedo = true
+	horn.roughness = 0.34
+	horn.normal_enabled = false
+	for k: float in [1.0, -1.0]: Kit.add(head, _bill(k), Vector3(0, 0.0, 0), horn)
+	var glass := Kit.shader("birdeye")
 	for k: float in [-1.0, 1.0]:
-		var c := Kit.pole(head, Vector3(0, 0.06 * k, 1.75), 0.0, 0.2, 2.6, horn, false, 10)
-		c.rotation.x = PI / 2 + 0.03 * k
-		c.scale = Vector3(0.75, 1, 0.55)
-		eye_mat = Kit.plain(Color(1.0, 0.72, 0.18), 0.1, 0.0, 2.6)
-		Kit.add(head, SphereMesh.new(), Vector3(0.27 * k, 0.14, 0.52), eye_mat).scale = Vector3.ONE * 0.15
-		Kit.add(head, SphereMesh.new(), Vector3(0.325 * k, 0.14, 0.56), Kit.plain(Color(0.01, 0.01, 0.01), 0.1)).scale = Vector3.ONE * 0.075
-	for i in 3: _feather(head, Vector3(0, 0.25, 0.1), Vector3((i - 1) * 0.15, 0.32, -1.0).normalized(), Vector3.UP, 2.4, 0.2, dark)
+		var e := Kit.add(head, SphereMesh.new(), Vector3(0.212 * k, 0.12, 0.50), glass)
+		e.scale = Vector3.ONE * 0.17
+		e.rotation = Vector3(-0.10, k * 1.12, 0)
+		var lid := Kit.add(head, SphereMesh.new(), Vector3(0.196 * k, 0.135, 0.485), skin)
+		lid.scale = Vector3(0.10, 0.215, 0.225)
+		lid.rotation.y = k * 0.30
+	# The head: small feathers laid like slates, dark over the eye and white on the cheek.
+	for r in 9:
+		var t := r / 8.0
+		var z := lerpf(0.74, -0.32, t)
+		var w := sqrt(maxf(0.02, 1.0 - pow((z - 0.22) / 0.62, 2.0)))
+		for k in 16:
+			var a := TAU * (k + 0.5 * (r % 2)) / 16.0
+			var n := Vector3(cos(a), sin(a), 0)
+			var at := Vector3(cos(a) * 0.262 * w, 0.05 + sin(a) * 0.282 * w, z)
+			if absf(at.y - 0.13) < 0.085 and z > 0.36 and z < 0.66 and absf(cos(a)) > 0.6: continue
+			var m := pale if sin(a) < 0.18 or sin(a) > 0.93 else dark
+			_feather(head, at, (Vector3(0, 0.02, -1) + n * 0.12).normalized(), n, 0.34, 0.125, m)
+	for i in 5: _feather(head, Vector3((i - 2) * 0.05, 0.27, -0.05), Vector3((i - 2) * 0.10, 0.10 + 0.05 * (i % 2), -1.0).normalized(), Vector3.UP, 2.1 - 0.3 * absf(i - 2.0), 0.17, dark)
 	for k: float in [-1.0, 1.0]:
 		Kit.beam(self, Vector3(0.55 * k, 5.2, 0.1), Vector3(0.75 * k, 2.6, -0.6), 0.14, bleached)
 		Kit.beam(self, Vector3(0.75 * k, 2.6, -0.6), Vector3(0.65 * k, 0.1, 0.2), 0.11, bleached)
 		for t2: float in [-0.7, 0.0, 0.7]: Kit.beam(self, Vector3(0.65 * k, 0.12, 0.2), Vector3(0.65 * k + sin(t2) * 1.2, 0.02, 0.2 + cos(t2) * 1.2), 0.06, bleached)
 		Kit.beam(self, Vector3(0.65 * k, 0.12, 0.2), Vector3(0.65 * k, 0.03, -0.7), 0.06, bleached)
 	for k in 2: _wing(k, 1.0 if k == 0 else -1.0, bleached, plume, dark)
+	_sow()
 	dust = GPUParticles3D.new()
 	var pm := ParticleProcessMaterial.new()
 	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
@@ -105,7 +132,7 @@ func build() -> void:
 	add_child(dust)
 
 var _fm: PlaneMesh
-func _feather(on: Node3D, at: Vector3, along: Vector3, out: Vector3, long: float, wide: float, m: Material) -> MeshInstance3D:
+func _feather(on: Node3D, at: Vector3, along: Vector3, out: Vector3, long: float, wide: float, m: Material) -> void:
 	if _fm == null:
 		_fm = PlaneMesh.new()
 		_fm.orientation = PlaneMesh.FACE_Z
@@ -116,13 +143,50 @@ func _feather(on: Node3D, at: Vector3, along: Vector3, out: Vector3, long: float
 	var z := (out - y * out.dot(y)).normalized()
 	if z.length() < 0.5: z = y.cross(Vector3.RIGHT).normalized()
 	var x := y.cross(z)
-	var n := MeshInstance3D.new()
-	n.mesh = _fm
-	n.material_override = m
-	n.transform = Transform3D(Basis(x * wide, y * long, z), at)
-	n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	on.add_child(n)
-	return n
+	var key := [on, m]
+	if not _batch.has(key): _batch[key] = []
+	_batch[key].append(Transform3D(Basis(x * wide, y * long, z), at))
+
+var _batch := {}
+## Hundreds of feathers, a few dozen draws.
+func _sow() -> void:
+	for key: Array in _batch:
+		var l: Array = _batch[key]
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = _fm
+		mm.instance_count = l.size()
+		for i in l.size(): mm.set_instance_transform(i, l[i])
+		var n := MultiMeshInstance3D.new()
+		n.multimesh = mm
+		n.material_override = key[1]
+		n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		(key[0] as Node3D).add_child(n)
+	_batch.clear()
+
+## Half a bill: a long horn blade, yellow at the root and dark at the tip.
+func _bill(up: float) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rows := 22
+	var sides := 14
+	for i in rows + 1:
+		var t := i / float(rows)
+		var w := 0.165 * pow(1.0 - t, 0.72) * (1.0 if up > 0.0 else 0.86) + 0.006
+		var h := (0.19 if up > 0.0 else 0.12) * pow(1.0 - t, 0.80) + 0.006
+		for k in sides + 1:
+			var a := PI * k / sides
+			var ridge := 1.0 + 0.10 * pow(sin(a), 8.0)
+			st.set_color(Color(0.80, 0.56, 0.20).lerp(Color(0.10, 0.085, 0.07), smoothstep(0.25, 0.95, t + 0.16 * sin(a) * up + 0.03 * sin(t * 60.0 + a * 3.0))))
+			st.set_uv(Vector2(k / float(sides), t * 4.0))
+			st.add_vertex(Vector3(cos(a) * w, sin(a) * h * up * ridge - 0.10 * t * t * (1.0 if up > 0.0 else 0.8) + 0.012 * up, 0.62 + t * 2.35))
+	for i in rows:
+		for k in sides:
+			var a := i * (sides + 1) + k
+			var b := a + sides + 1
+			for v in ([a, b, a + 1, a + 1, b, b + 1] if up < 0.0 else [a, a + 1, b, a + 1, b + 1, b]): st.add_index(v)
+	st.generate_normals()
+	return st.commit()
 
 func _wing(i: int, k: float, bone: Material, plume: Material, dark: Material) -> void:
 	var w: Node3D = wings[i]
@@ -173,7 +237,10 @@ func animate(dt: float) -> void:
 	for i in 7:
 		var b: float = lerpf(lerpf(bends[i], droop[i], crouch), spear[i], strike)
 		(neck[i] as Node3D).rotation = Vector3(b + sin(clock * 1.1 + i * 0.6) * 0.02, sin(clock * 0.7 + i * 0.5) * 0.03, 0)
-	head.rotation.x = lerpf(lerpf(-0.95, -0.7, crouch), 0.1, strike) + sin(clock * 1.7) * 0.03
+	# It looks at you the way birds do: with one eye, and then, thoughtfully, with the other.
+	var side := sin(clock * 0.42)
+	side = signf(side) * smoothstep(0.0, 0.35, absf(side)) * 0.95 * (1.0 - strike)
+	head.rotation = Vector3(lerpf(lerpf(-0.48, -0.7, crouch), 0.1, strike) + sin(clock * 1.7) * 0.03, side, 0)
 
 func gale() -> void:
 	game.sound.at("cry_heron", global_position + Vector3.UP * 8.0, 4.0, 140.0)

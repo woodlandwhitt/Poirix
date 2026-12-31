@@ -1,7 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 uniform sampler2D plume: source_color, filter_linear_mipmap_anisotropic;
-uniform vec3 tint: source_color = vec3(0.55, 0.60, 0.70);
+uniform vec3 tint: source_color = vec3(0.54, 0.575, 0.63);
 uniform float grow = 1.0;
 uniform float ruffle = 0.05;
 varying float k; varying float id;

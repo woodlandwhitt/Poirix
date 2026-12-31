@@ -9,7 +9,7 @@ void fragment() {
 	float ghost = COLOR.g;
 	float n = vn(FRAGCOORD.xy * 0.35) * 0.55 + vn(FRAGCOORD.xy * 0.09) * 0.45;
 	vec3 c = mix(vec3(0.17, 0.095, 0.055), vec3(0.028, 0.030, 0.065), wet);
-	c = mix(c, vec3(0.42, 0.27, 0.16), ghost);
+	c = mix(c, vec3(0.40, 0.17, 0.09), ghost);
 	c += vec3(0.55, 0.62, 0.75) * wet * smoothstep(0.72, 0.95, vn(FRAGCOORD.xy * 0.12 + 9.0)) * 0.7;
-	COLOR = vec4(c, COLOR.a * mix(0.80 + 0.20 * n, 0.25 + 0.35 * n, ghost));
+	COLOR = vec4(c, COLOR.a * mix(0.80 + 0.20 * n, 0.62 + 0.25 * n, ghost));
 }

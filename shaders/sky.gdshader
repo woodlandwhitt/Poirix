@@ -7,6 +7,7 @@ uniform float gain = 1.0;
 uniform float light = 1.0;
 uniform vec3 tint: source_color = vec3(1.0);
 uniform float white = 0.0;
+uniform vec3 bounce: source_color = vec3(0.3);      // light coming back up off the ground
 // Where the sky has been rubbed out: direction, and how wide. The strokes of the eraser show, and the paper under them.
 uniform vec4 rub = vec4(0.0, 0.0, 1.0, 0.0);
 uniform vec4 rub2 = vec4(0.0, 0.0, 1.0, 0.0);
@@ -29,8 +30,10 @@ void sky() {
 	float a = atan(d.x, -d.z) + yaw;
 	vec2 uv = vec2(fract(a / TAU + 0.5), acos(clamp(d.y, -1.0, 1.0)) / PI);
 	vec3 c;
-	if (AT_CUBEMAP_PASS) c = min(textureLod(glow, uv, 0.0).rgb, vec3(24.0)) * light;
-	else {
+	if (AT_CUBEMAP_PASS) {
+		c = min(textureLod(glow, uv, 0.0).rgb, vec3(24.0)) * light;
+		c = mix(c, max(c, bounce), smoothstep(0.0, -0.25, d.y));
+	} else {
 		vec3 s = textureLod(seen, uv, 0.0).rgb;
 		c = s / max(vec3(1.06) - s, vec3(0.05)) * 0.75;
 		// Hold the glare round the sun: a lens would.

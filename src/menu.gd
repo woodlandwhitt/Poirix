@@ -61,7 +61,8 @@ func _process(dt: float) -> void:
 
 func add(text: String, fn: Callable) -> Button:
 	var b := Button.new()
-	game.ui.plain_button(b, text, 30)
+	if paused: game.ui.plain_button(b, text, 30)
+	else: game.journal._ink_button(b, text, 36)
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.pressed.connect(func():
 		game.sound.fx("click", -10.0)
@@ -79,6 +80,10 @@ func title() -> void:
 	root.show()
 	root.modulate.a = 1.0
 	pic.show()
+	veil.hide()
+	# The title is written on the half of the page he drew.
+	name_.add_theme_color_override("font_color", Color("2a170c"))
+	sub.add_theme_color_override("font_color", Color("4a2c18"))
 	_lay()
 	_clear()
 	game.sound.score("title", -9.0, 2.0)
@@ -88,11 +93,19 @@ func title() -> void:
 	credit.text = "WHITCO PRODUCTIONS"
 	if game.save.chapter > 0: add("Continue   ·   " + game.CHAPTERS[game.save.chapter][1], func(): game.begin(game.save.chapter))
 	add("New story", func():
-		game.save.fresh()
-		game.begin(0))
+		if game.save.chapter > 0: _sure()
+		else: game.begin(0))
 	if game.save.finished: add("Chapters", chapters)
 	add("Settings", func(): options(title))
 	game.ui.fade(0.0, 1.6)
+
+func _sure() -> void:
+	_clear()
+	sub.text = "This rubs out the story you have."
+	add("Begin again", func():
+		game.save.fresh()
+		game.begin(0))
+	add("Keep it", title)
 
 func chapters() -> void:
 	_clear()
@@ -103,6 +116,8 @@ func pause() -> void:
 	paused = true
 	root.show()
 	pic.hide()
+	veil.show()
+	sub.add_theme_color_override("font_color", Color("e0c795"))
 	_lay()
 	_clear()
 	name_.text = ""

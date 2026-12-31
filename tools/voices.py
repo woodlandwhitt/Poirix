@@ -22,18 +22,18 @@ import zlib
 hash_=lambda s: zlib.crc32(s.encode())
 def run(reqs,extra=[]):
     p=f"{W}/_req.json"; json.dump({"requests":reqs},open(p,"w"),indent=1)
-    subprocess.run([CLI,"--task","tts","--family","voxcpm2","--model",MODEL,"--backend","cpu","--threads","2","--request-sequence",p]+extra)
+    subprocess.run([CLI,"--task","tts","--family","voxcpm2","--model",MODEL,"--backend","cpu","--threads","2","--request-sequence",p]+extra,stdout=subprocess.DEVNULL)
 if STEP in ("refs","all"):
     for k,t in REF.items():
         o=f"{W}/refs/{k}.wav"
         if os.path.exists(o): continue
         subprocess.run([CLI,"--task","tts","--family","voxcpm2","--model",MODEL,"--backend","cpu","--threads","2","--text",f"({S['cast'][k]['voice']}){t}","--seed",str(SEED[k]),"--out",o],stdout=subprocess.DEVNULL); print(k,flush=True)
 if STEP in ("lines","all"):
-    order=["finn","mara","vance","poirix","caul","bess","hobb","ilka","dunmore","keeper","heron","archivist"]
+    order=["finn","mara","keeper","poirix","caul","heron","archivist","bess","hobb","ilka","dunmore","vance"]
     todo=[l for w in order for l in S["lines"].values() if l["who"]==w and not os.path.exists(f"{W}/raw/{l['id']}.wav")]
     only=sys.argv[5].split(",") if len(sys.argv)>5 else None
     todo=[l for l in todo if not only or l["id"] in only]
-    for i in range(0,len(todo),12):
-        part=todo[i:i+12]
+    for i in range(0,len(todo),5):
+        part=todo[i:i+5]
         run([{"id":l["id"],"text":f"({l['how']}){l.get('say',l['text'])}","voice_ref":f"{W}/refs/{l['who']}.wav","seed":700+(hash_(l["id"])%997)} for l in part],["--out-dir",f"{W}/raw"])
         print(i+len(part),"of",len(todo),flush=True)

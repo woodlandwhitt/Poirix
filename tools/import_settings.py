@@ -5,6 +5,7 @@ R=os.path.join(os.path.dirname(os.path.abspath(__file__)),".."); n=0
 def rule(p):
     if "/art/journal/" in p: return dict(mode=0,mip="false")
     if "/art/sky/" in p: return dict(mode=3,mip="false") if p.endswith(".hdr.import") else dict(mode=2,hq="true",mip="true")
+    if "/art/people/" in p and re.search(r"_(keys|flow|d)\.",p): return dict(mode=0,mip="false")
     if "/art/people/" in p: return dict(mode=2,hq="true",mip="true")
     if "/art/" in p: return dict(mode=2,mip="true",normal=1 if "_nor" in p or "ripple" in p else 2)
 for f in glob.glob(f"{R}/art/**/*.import",recursive=True):

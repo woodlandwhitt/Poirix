@@ -287,10 +287,10 @@ func _boat(kind: String, strokes: Array, at: Vector3, f: Vector3) -> Dictionary:
 		Kit.add(root, _hull(), Vector3.ZERO, wood)
 		Kit.box(root, Vector3(0, 0.34, 0.25), Vector3(1.05, 0.05, 0.3), wood)
 		Kit.box(root, Vector3(0, 0.34, -0.85), Vector3(0.8, 0.05, 0.26), wood)
-		Kit.beam(root, Vector3(0, 0.1, -0.95), Vector3(0, 3.0, -0.95), 0.045, wood)
-		Kit.beam(root, Vector3(-0.95, 2.75, -0.98), Vector3(0.95, 2.75, -0.98), 0.03, wood)
-		Kit.beam(root, Vector3(-0.95, 0.95, -0.98), Vector3(0.95, 0.95, -0.98), 0.03, wood)
-		Kit.add(root, _sail(1.8, 1.78), Vector3(0, 1.85, -1.02), sail)
+		Kit.beam(root, Vector3(0, 0.1, -0.95), Vector3(0, 3.75, -0.95), 0.045, wood)
+		Kit.beam(root, Vector3(-0.92, 3.52, -0.72), Vector3(0.92, 3.40, -1.24), 0.03, wood)
+		Kit.beam(root, Vector3(-0.92, 1.76, -0.72), Vector3(0.92, 1.70, -1.24), 0.03, wood)
+		Kit.add(root, _sail(1.8, 1.72), Vector3(0, 2.60, -1.02), sail).rotation = Vector3(0, 0.28, -0.03)
 		mats = [wood, sail]
 	else:
 		var hide := skin(strokes)
@@ -323,6 +323,7 @@ func _hull() -> ArrayMesh:
 				var u := k / float(cols) * 2.0 - 1.0
 				var x := w * signf(u) * pow(absf(u), 0.75)
 				var y := lerpf(keel, sheer, pow(absf(u), 2.4))
+				st.set_uv(Vector2(u * 0.95, z))
 				st.add_vertex(Vector3(x, y, z))
 		var o := shell * (rows + 1) * (cols + 1)
 		for i in rows:
@@ -331,6 +332,7 @@ func _hull() -> ArrayMesh:
 				var b := a + cols + 1
 				for v in ([a, a + 1, b, a + 1, b + 1, b] if shell else [a, b, a + 1, a + 1, b, b + 1]): st.add_index(v)
 	st.generate_normals()
+	st.generate_tangents()
 	return st.commit()
 
 func _sail(w: float, h: float) -> ArrayMesh:

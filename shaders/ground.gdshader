@@ -36,17 +36,24 @@ void fragment() {
 	vec3 sn = texture(sand_n, uv).rgb;
 	vec3 td = mix(texture(turf_d, uv * 0.9).rgb, texture(turf_d, uv.yx * 0.19 + 0.11).rgb, 0.4) * turf_tint;
 	vec3 tn = texture(turf_n, uv * 0.9).rgb;
-	vec2 side = abs(n.x) > abs(n.z) ? wp.zy : wp.xy;
+	vec2 side = abs(n.x) + (vnoise(wp.yy * 0.9 + wp.xz * 0.3) - 0.5) * 0.35 > abs(n.z) ? wp.zy : wp.xy;
 	vec2 ruv = mix(wp.xz, side, step(0.62, 1.0 - n.y + 0.25)) * 0.27;
 	vec3 rd = mix(texture(rock_d, ruv).rgb, texture(rock_d, ruv * 0.21 + 0.53).rgb, 0.4) * rock_tint;
 	vec3 rn = texture(rock_n, ruv).rgb;
 	float steep = smoothstep(rocky, rocky - 0.13, n.y + (fine - 0.5) * 0.12);
 	float high = smoothstep(turf_from, turf_from + turf_blend, wp.y + (broad - 0.5) * 2.4);
+	// Bare rock: ledges, cracks and weathering, so a cliff is never one smooth face.
+	vec2 q = vec2(side.x * 0.55, wp.y * 0.95 + (broad - 0.5) * 1.8);
+	float ledge = vnoise(q * vec2(0.7, 2.1)) * 0.5 + vnoise(q * vec2(2.3, 5.3) + 7.0) * 0.32 + vnoise(q * vec2(7.0, 9.0) + 3.0) * 0.18;
+	float up_ = vnoise((q + vec2(0.0, 0.16)) * vec2(0.7, 2.1)) * 0.5 + vnoise((q + vec2(0.0, 0.16)) * vec2(2.3, 5.3) + 7.0) * 0.32 + vnoise((q + vec2(0.0, 0.16)) * vec2(7.0, 9.0) + 3.0) * 0.18;
+	float on_ = vnoise((q + vec2(0.16, 0.0)) * vec2(0.7, 2.1)) * 0.5 + vnoise((q + vec2(0.16, 0.0)) * vec2(2.3, 5.3) + 7.0) * 0.32 + vnoise((q + vec2(0.16, 0.0)) * vec2(7.0, 9.0) + 3.0) * 0.18;
+	rd *= (0.42 + 1.05 * smoothstep(0.22, 0.72, ledge)) * 1.55;
+	n = normalize(n + steep * (vec3(0.0, (ledge - up_) * 4.2, 0.0) + cross(n, vec3(0.0, 1.0, 0.0)) * (ledge - on_) * 3.4));
 	vec3 c = mix(mix(sd, td, high), rd, steep);
 	vec3 nm = mix(mix(sn, tn, high), rn, steep);
 	c *= (0.82 + broad * 0.36) * bright;
 	float swash = tide + 0.10 * sin(TIME * 0.55 + wp.x * 0.21) + 0.06 * sin(TIME * 0.9 + wp.z * 0.33);
-	float wet = max(1.0 - smoothstep(swash + 0.05, swash + wet_reach, wp.y + (broad - 0.5) * 0.3), rain * (0.55 + 0.45 * broad));
+	float wet = max(1.0 - smoothstep(swash + 0.05, swash + wet_reach, wp.y + (broad - 0.5) * 0.3), rain * (0.55 + 0.45 * broad) * (1.0 - 0.6 * steep));
 	c *= mix(1.0, 0.46, wet);
 	ROUGHNESS = mix(0.92, mix(0.34, 0.16, smoothstep(0.5, 0.75, broad) * rain), wet);
 	SPECULAR = mix(0.35, 0.5, wet);

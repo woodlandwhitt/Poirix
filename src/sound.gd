@@ -119,3 +119,6 @@ func say(id: String) -> float:
 	return s.get_length()
 
 func hush() -> void: voice.stop()
+
+## How far into the line we are, or -1.
+func voice_at() -> float: return voice.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency() if voice.playing else -1.0

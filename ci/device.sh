@@ -31,17 +31,9 @@ capture(){
   adb exec-out screencap -p > "device/$1.png"
   adb shell pidof "$pkg"
 }
-capture menu
-adb shell input tap 268 389
-sleep 9
-capture play
-adb shell input tap 1155 617
-sleep 6
-adb shell input swipe 236 344 661 345 1250
-sleep 3
-capture sketch
-adb shell input tap 1007 618
-sleep 6
-capture result
+capture title
+adb shell input tap 640 640
+sleep 12
+capture opening
 adb logcat -d -s godot Godot AndroidRuntime | tail -40
 if adb logcat -d -s godot Godot AndroidRuntime | grep -E 'SCRIPT ERROR|SHADER ERROR|Program linking failed|Convex decomposing failed|FATAL EXCEPTION'; then exit 1; fi

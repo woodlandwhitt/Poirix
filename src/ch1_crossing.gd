@@ -32,7 +32,7 @@ func height(x: float, z: float) -> float:
 func build() -> void:
 	nz = Kit.noise(7, 0.03, 4)
 	g = Kit.ground(self, height, 132.0, 176, Kit.earth("coast_sand_01", "seaside_rock", "forest_ground_05", {"turf_from": 2.0, "turf_blend": 1.2, "turf_tint": Color(0.66, 0.86, 0.46), "sand_tint": Color(0.98, 0.93, 0.90)}))
-	sky = Kit.air(self, {"sky": "belfast", "yaw": 150.0, "seen": 0.9, "ambient": 0.85, "sun": Vector3(-0.72, 0.17, -0.62), "sun_color": Color(1.0, 0.72, 0.50), "sun_energy": 2.3, "fog": 0.0032, "fog_color": Color(0.74, 0.66, 0.74), "exposure": 1.0, "shadows": 70.0, "rub": Vector4(0.62, 0.20, -0.75, 0.42), "rub2": Vector4(-0.9, 0.12, 0.42, 0.34)})
+	sky = Kit.air(self, {"sky": "belfast", "yaw": 150.0, "seen": 0.9, "ambient": 0.85, "sun": Vector3(-0.72, 0.17, -0.62), "sun_color": Color(1.0, 0.72, 0.50), "sun_energy": 2.3, "fog": 0.0032, "fog_color": Color(0.74, 0.66, 0.74), "bounce": Color(0.74, 0.58, 0.46), "exposure": 1.0, "shadows": 70.0, "rub": Vector4(0.62, 0.20, -0.75, 0.42), "rub2": Vector4(-0.9, 0.12, 0.42, 0.34)})
 	sea_mesh = Kit.sea(self, g, {"swell": 0.15, "shallow": Color(0.16, 0.30, 0.32), "deep": Color(0.015, 0.05, 0.075), "rub": Vector4(0.62, 0.20, -0.75, 0.42), "rub2": Vector4(-0.9, 0.12, 0.42, 0.34)})
 	music = "crossing"
 	weather = {"waves": -9.0, "wind": -24.0}

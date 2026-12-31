@@ -26,6 +26,9 @@ var shut := Button.new()
 var pages_b := Button.new()
 var gallery := Control.new()
 var plate := TextureRect.new()
+var chart := TextureRect.new()      # the sea, under the page you draw a route on
+var ship := Control.new()
+var sail := -1.0
 var opts := {}
 var word := ""
 var chance := 0.0
@@ -58,10 +61,21 @@ func _ready() -> void:
 	plate.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	book.add_child(plate)
+	chart.texture = load("res://art/journal/map.webp") if ResourceLoader.exists("res://art/journal/map.webp") else null
+	chart.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	chart.position = RIGHT.position
+	chart.size = RIGHT.size
+	chart.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	chart.hide()
+	book.add_child(chart)
 	sheet.position = RIGHT.position
 	sheet.size = RIGHT.size
 	book.add_child(sheet)
 	sheet.inked.connect(_inked)
+	ship.material = Kit.shader("ink")
+	ship.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ship.draw.connect(_ship)
+	sheet.add_child(ship)
 	_label(head, "IMFellEnglish-Italic", 54, Vector2(LEFT.position.x, 150), Vector2(LEFT.size.x, 70))
 	_label(note, "LaBelleAurore", 43, Vector2(LEFT.position.x + 8, 226), Vector2(LEFT.size.x - 16, 300))
 	note.add_theme_constant_override("line_spacing", -12)
@@ -162,7 +176,13 @@ func ask(o: Dictionary) -> Dictionary:
 	sheet.open = true
 	sheet.ghost = o.get("ghost", [])
 	sheet.show_ghost = 1.0 if o.mode in ["trace"] else 0.0
-	sheet.old = o.get("old", [])
+	chart.visible = o.mode == "map" and chart.texture != null
+	sail = -1.0
+	ship.queue_redraw()
+	sheet.old = [] if chart.visible else o.get("old", [])
+	undo.visible = o.mode != "map"
+	wipe.visible = o.mode != "map"
+	shut.position = Vector2(LEFT.position.x if o.mode == "map" else 1270.0, 868)
 	sheet.limit = 40
 	head.text = o.get("title", "")
 	note.text = o.get("note", "")
@@ -241,7 +261,40 @@ func _press() -> void:
 		t.tween_property(seal, "scale", Vector2.ONE * 0.86, 0.07)
 		t.tween_property(seal, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		await t.finished
+	if opts.mode == "map" and not game.quick: await _sail_there()
 	_end({"closed": false})
+
+## The little ship goes the way you drew.
+func _sail_there() -> void:
+	game.sound.fx("splash", -14.0)
+	var t := create_tween()
+	t.tween_method(func(v: float):
+		sail = v
+		ship.queue_redraw(), 0.0, 1.0, 3.0).set_trans(Tween.TRANS_SINE)
+	await t.finished
+
+func _ship() -> void:
+	if sail < 0.0 or sheet.strokes.is_empty(): return
+	var s: PackedVector2Array = Sheet.points([sheet.strokes[-1]], 6.0)
+	if s.size() < 2: return
+	var x := sail * (s.size() - 1)
+	var i := mini(int(x), s.size() - 2)
+	var p := s[i].lerp(s[i + 1], x - i)
+	var d := s[mini(i + 6, s.size() - 1)] - s[maxi(0, i - 6)]
+	var u := sheet.unit()
+	var flip := -1.0 if d.x < 0.0 else 1.0
+	ship.draw_set_transform(p * u, 0.10 * sin(sail * 34.0) + clampf(d.y / maxf(20.0, absf(d.x)), -0.5, 0.5) * 0.35 * flip, Vector2(flip, 1.0))
+	var c := Color(0.35, 0, 0, 1)
+	var flying: bool = opts.get("seal", "") == "Fly"
+	if flying:
+		ship.draw_circle(Vector2(0, -34) * u, 17.0 * u, Color(0, 0, 0, 0.55), true, -1.0, true)
+		Sheet.stroke(ship, OldHand.arc(Vector2(0, -34), Vector2(17, 19), 0, 360, 26), u, 4.0, c, false)
+		for l: Array in [[Vector2(-13, -21), Vector2(-6, -4)], [Vector2(13, -21), Vector2(6, -4)], [Vector2(-7, -4), Vector2(7, -4)], [Vector2(-6, -4), Vector2(-5, 5)], [Vector2(6, -4), Vector2(5, 5)], [Vector2(-5, 5), Vector2(5, 5)]]: Sheet.stroke(ship, PackedVector2Array(l), u, 4.0, c, false)
+		return
+	ship.draw_colored_polygon(PackedVector2Array([Vector2(-19, -6) * u, Vector2(-12, 5) * u, Vector2(13, 5) * u, Vector2(21, -8) * u]), Color(0.1, 0, 0, 0.95))
+	Sheet.stroke(ship, PackedVector2Array([Vector2(0, -6), Vector2(0, -40)]), u, 4.0, c, false)
+	ship.draw_colored_polygon(PackedVector2Array([Vector2(3, -38) * u, Vector2(19, -13) * u, Vector2(3, -11) * u]), Color(0, 0.35, 0, 0.9))
+	ship.draw_colored_polygon(PackedVector2Array([Vector2(-3, -34) * u, Vector2(-14, -12) * u, Vector2(-3, -11) * u]), Color(0, 0.35, 0, 0.9))
 
 # ---------------------------------------------------------------- reading what was drawn
 func _inked() -> void:

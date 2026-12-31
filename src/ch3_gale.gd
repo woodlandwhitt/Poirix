@@ -28,7 +28,7 @@ func height(x: float, z: float) -> float:
 
 func build() -> void:
 	nz = Kit.noise(21, 0.04, 4)
-	g = Kit.ground(self, func(x, z): return height(x, z - 72.0), 220.0, 220, Kit.earth("coast_sand_01", "seaside_rock", "forest_ground_05", {"rocky": 0.86, "turf_from": 7.0, "rain": 1.0, "rock_tint": Color(0.52, 0.56, 0.60), "bright": 1.9, "turf_tint": Color(0.80, 0.98, 0.62)}))
+	g = Kit.ground(self, func(x, z): return height(x, z - 72.0), 220.0, 220, Kit.earth("coast_sand_01", "seaside_rock", "forest_ground_05", {"rocky": 0.86, "turf_from": 7.0, "rain": 1.0, "rock_tint": Color(0.93, 0.92, 0.90), "bright": 1.9, "turf_tint": Color(0.80, 0.98, 0.62)}))
 	(g.node as Node3D).position.z = -72.0
 	sky = Kit.air(self, {"sky": "storm", "seen": 0.75, "ambient": 1.25, "sun": Vector3(-0.35, 0.75, -0.55), "sun_color": Color(0.78, 0.86, 1.0), "sun_energy": 0.85, "fog": 0.0085, "fog_color": Color(0.36, 0.40, 0.45), "exposure": 1.45, "saturation": 0.82, "contrast": 1.10, "shadows": 50.0, "rub": Vector4(-0.8, 0.10, -0.6, 0.30), "aerial": 0.35})
 	sun0 = (sky.sun as DirectionalLight3D).light_energy

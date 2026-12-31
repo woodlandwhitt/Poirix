@@ -80,34 +80,60 @@ func _draw() -> void:
 	if show_ghost > 0.0:
 		var beat := 0.75 + 0.25 * sin(Time.get_ticks_msec() * 0.004)
 		for s: PackedVector2Array in ghost:
-			var run := 0.0
+			# Dashes of a steady length, whatever the line is made of, running on toward where the pen should go.
+			var run := fmod(Time.get_ticks_msec() * 0.012, 24.0) - 24.0
+			var bit := PackedVector2Array()
 			for i in s.size() - 1:
-				var a := s[i] * u
-				var b := s[i + 1] * u
-				run += a.distance_to(b)
-				if fmod(run, 22.0) < 13.0: draw_line(a, b, Color(0, 1, 0, show_ghost * beat), 5.0 * u + 1.0, true)
+				var n := maxi(1, int(s[i].distance_to(s[i + 1]) / 4.0))
+				for j in n:
+					var p := s[i].lerp(s[i + 1], j / float(n))
+					run += s[i].distance_to(s[i + 1]) / n
+					if fposmod(run, 24.0) < 15.0: bit.append(p)
+					elif bit.size() > 1:
+						Sheet.stroke(self, bit, u, 6.5, Color(0, 1, 0, show_ghost * beat), false)
+						bit = PackedVector2Array()
+					else: bit.clear()
+			if bit.size() > 1: Sheet.stroke(self, bit, u, 6.5, Color(0, 1, 0, show_ghost * beat), false)
 	for k in strokes.size():
 		var wet: float = clampf(1.0 - ages[k] / 2.0, 0.0, 1.0)
 		Sheet.stroke(self, strokes[k], u, 8.5 * weight, Color(wet, 0, 0, 1))
 
-## A pen line: thick where the hand was slow, thin where it ran.
-static func stroke(on: CanvasItem, s: PackedVector2Array, u: float, w: float, c: Color) -> void:
+## A pen line: thick where the hand was slow, thin where it ran. One ribbon with a soft edge.
+static func stroke(on: CanvasItem, s: PackedVector2Array, u: float, w: float, c: Color, ends := true) -> void:
 	if s.size() == 1:
 		on.draw_circle(s[0] * u, w * 0.62 * u, c, true, -1.0, true)
 		return
+	var n := s.size()
+	var pts := PackedVector2Array()
+	var cols := PackedColorArray()
+	var idx := PackedInt32Array()
+	var clear := Color(c.r, c.g, c.b, 0.0)
 	var prev := w * 0.55
-	for i in s.size() - 1:
-		var a := s[i] * u
-		var b := s[i + 1] * u
-		var v := s[i].distance_to(s[i + 1])
+	var side := Vector2.UP
+	for i in n:
+		var a := s[maxi(0, i - 1)]
+		var b := s[mini(n - 1, i + 1)]
+		if a.distance_squared_to(b) > 0.0001: side = (b - a).normalized().orthogonal()
+		var v := s[maxi(0, i - 1)].distance_to(s[i])
 		var tw := w * clampf(1.25 - v * 0.016, 0.5, 1.2)
-		if i > s.size() - 6: tw *= 0.45 + 0.11 * (s.size() - i)
+		if ends and i > n - 6: tw *= 0.45 + 0.11 * (n - i)
 		prev = lerpf(prev, tw, 0.35)
-		on.draw_line(a, b, c, prev * u, true)
-		on.draw_circle(b, prev * 0.5 * u, c)
+		var h := maxf(prev * 0.5 * u - 0.5, 0.2)
+		var p := s[i] * u
+		for q: Array in [[h + 1.1, clear], [h, c], [-h, c], [-h - 1.1, clear]]:
+			pts.append(p + side * q[0])
+			cols.append(q[1])
+		if i < n - 1:
+			for k in 3:
+				var o := i * 4 + k
+				idx.append_array([o, o + 1, o + 4, o + 1, o + 5, o + 4])
+	RenderingServer.canvas_item_add_triangle_array(on.get_canvas_item(), idx, pts, cols)
+	if ends:
+		on.draw_circle(s[0] * u, w * 0.27 * u, c, true, -1.0, true)
+		on.draw_circle(s[-1] * u, prev * 0.5 * u, c, true, -1.0, true)
 
 ## How well one set of lines follows another: 0 to 1.
-static func follow(mine: Array, theirs: Array, near := 52.0) -> float:
+static func follow(mine: Array, theirs: Array, near := 38.0) -> float:
 	var a := points(mine)
 	var b := points(theirs)
 	if a.is_empty() or b.is_empty(): return 0.0

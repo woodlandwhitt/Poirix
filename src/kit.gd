@@ -394,7 +394,7 @@ static func air(parent: Node3D, o: Dictionary) -> Dictionary:
 	var toward: Vector3 = o.get("sun", Vector3(0.3, 0.4, -1))
 	o["yaw"] = SUN_AZ.get(o.sky, 180.0) - 180.0 - rad_to_deg(atan2(toward.x, -toward.z))
 	var e := Environment.new()
-	var sm := shader("sky", {"seen": load("res://art/sky/%s.jpg" % o.sky), "glow": load("res://art/sky/%s.hdr" % o.sky), "yaw": deg_to_rad(o.get("yaw", 0.0)), "gain": o.get("seen", 1.0), "tint": o.get("tint", Color.WHITE), "white": 0.0, "rub": o.get("rub", Vector4.ZERO), "rub2": o.get("rub2", Vector4.ZERO)})
+	var sm := shader("sky", {"seen": load("res://art/sky/%s.jpg" % o.sky), "glow": load("res://art/sky/%s.hdr" % o.sky), "yaw": deg_to_rad(o.get("yaw", 0.0)), "gain": o.get("seen", 1.0), "tint": o.get("tint", Color.WHITE), "white": 0.0, "bounce": o.get("bounce", (o.fog_color as Color) * 0.75), "rub": o.get("rub", Vector4.ZERO), "rub2": o.get("rub2", Vector4.ZERO)})
 	var sky := Sky.new()
 	sky.sky_material = sm
 	sky.radiance_size = Sky.RADIANCE_SIZE_128
