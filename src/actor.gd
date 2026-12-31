@@ -56,12 +56,15 @@ func _ready() -> void:
 		dress("alive", 1.0)
 	mesh.mesh = _plane
 	mesh.material_override = mat
-	mesh.position.y = eye + TALL * ((fr[1] + fr[3] * 0.42) - 0.5)
+	# Portraits are framed as they please; people's heads are much of a size.
+	var k_ := clampf(0.385 / (fr[3] * TALL), 0.84, 1.22)
+	mesh.scale = Vector3(k_, k_, k_)
+	mesh.position.y = eye + TALL * k_ * ((fr[1] + fr[3] * 0.42) - 0.5)
 	mesh.extra_cull_margin = 0.4
 	mesh.visibility_range_end = 90.0
 	add_child(mesh)
 	yaw0 = rotation.y
-	if fr.size() >= 10: _coat(mesh.position.y - TALL * 0.5, Color(fr[5], fr[6], fr[7]), (fr[8] - 0.5) * _plane.size.x, (fr[9] - 0.5) * _plane.size.x)
+	if fr.size() >= 10: _coat(mesh.position.y - TALL * k_ * 0.5, Color(fr[5], fr[6], fr[7]), (fr[8] - 0.5) * _plane.size.x * k_, (fr[9] - 0.5) * _plane.size.x * k_)
 
 ## The rest of them, below the edge of the photograph: a coat and trousers, or heavy cloth to the ankle, and boots.
 func _coat(top: float, c: Color, left: float, right: float) -> void:

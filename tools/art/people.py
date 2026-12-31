@@ -14,8 +14,9 @@ P={"finn":"A ferryman aged 28. Freckled wind-reddened skin, tousled sandy-red ha
 "ilka":"A shy woman aged 32. Pale Slavic features, faint dark circles under grey-blue eyes, dark brown hair in a loose untidy braid, soft uncertain expression. Moss-green knitted shawl over a cream linen blouse.",
 "dunmore":"A big heavyset harbourmaster aged 45. Flushed round face, thick dark side whiskers, harassed raised eyebrows. Navy wool coat with two rows of brass buttons, black peaked cap pushed back on his head."}
 SEED={"finn":21,"mara":7,"vance":33,"poirix":5,"caul":14,"bess":9,"hobb":3,"ilka":27,"dunmore":18}
+# The market traders are met briefly, so theirs are a little smaller.
 for k in (sys.argv[4].split(',') if len(sys.argv)>4 else P):
     o=f"{OUT}/{k}.png"
     if os.path.exists(o): continue
-    subprocess.run([SD,"--diffusion-model",f"{M}/klein-q8.gguf","--llm",f"{M}/qwen3-4b-q4.gguf","--vae",f"{M}/flux2-vae.safetensors","-p",P[k]+END,"--cfg-scale","1.0","--steps","4","-W","576","-H","832","-t","2","--mmap","--seed",str(SEED[k]),"-o",o],stdout=subprocess.DEVNULL,stderr=subprocess.STDOUT)
+    subprocess.run([SD,"--diffusion-model",f"{M}/klein-q8.gguf","--llm",f"{M}/qwen3-4b-q4.gguf","--vae",f"{M}/flux2-vae.safetensors","-p",P[k]+END,"--cfg-scale","1.0","--steps","4","-W",*(("496","-H","720") if k in ("bess","hobb","ilka","dunmore") else ("576","-H","832")),"-t","2","--mmap","--seed",str(SEED[k]),"-o",o],stdout=subprocess.DEVNULL,stderr=subprocess.STDOUT)
     print(k,os.path.exists(o),flush=True)
