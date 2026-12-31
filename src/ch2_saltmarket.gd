@@ -182,8 +182,7 @@ func _stalls() -> void:
 	# Two that nobody tends any more: half there.
 	for q: Array in [[Vector3(-16.5, QUAY, 2.0), 80.0], [Vector3(7.4, QUAY, -13.6), -14.0], [Vector3(-15.0, QUAY, -9.8), 40.0], [Vector3(12.8, QUAY, 1.6), -96.0]]:
 		var s := stall(q[0], q[1], 2.6, Color(0.42, 0.36, 0.28))
-		for m in Kit.meshes(s):
-			if m.position.x > 0.3 or m.position.z < -1.0: m.material_override = Kit.plain(Color(0.94, 0.92, 0.88), 1.0, 0.0, 0.18)
+		for m in Kit.meshes(s): m.material_overlay = Kit.shader("rubbing", {"k": 0.56 if m.position.x > 0.3 or m.position.z < -1.0 else 0.40})
 	for q: Array in [["wine_barrel_01", -20, 8, 0.0], ["wine_barrel_01", -19.1, 8.3, 40.0], ["wooden_crate_01", -17.8, 8.6, 25.0], ["wooden_crate_01", 6.0, 8.8, -15.0], ["wine_barrel_01", 7.2, 8.9, 0.0], ["treasure_chest", 16.0, 8.4, 200.0], ["wooden_bucket_01", 3.2, -9.4, 0.0], ["wicker_basket_01", -3.6, -9.6, 30.0]]:
 		Kit.put(self, q[0], Vector3(q[1], QUAY, q[2]), q[3], 1.0 if q[0] != "wicker_basket_01" else 1.6, 2)
 
