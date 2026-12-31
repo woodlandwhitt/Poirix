@@ -72,6 +72,16 @@ static func scan(id: String) -> Node3D:
 					b.backlight = Color(0.22, 0.26, 0.10)
 					b.normal_enabled = false
 					b.roughness = 0.9
+		if "cliff" in id or id == "mountainside":
+			# Thinned scans have hairline cracks. A darker skin just beneath keeps the sky out of them.
+			var under := StandardMaterial3D.new()
+			under.albedo_color = Color(0.13, 0.115, 0.10)
+			under.roughness = 1.0
+			under.cull_mode = BaseMaterial3D.CULL_DISABLED
+			under.grow = true
+			under.grow_amount = -0.20
+			for m in meshes(one):
+				for i in m.mesh.get_surface_count(): m.mesh.surface_get_material(i).next_pass = under
 		one.free()
 	return _scans[id].instantiate()
 

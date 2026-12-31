@@ -352,3 +352,18 @@ func thing(from: Vector3, up := 1.0, fov := 55.0) -> void:
 func stand(x: float, y: float, z: float, yaw := 0.0) -> void:
 	game.player.put(Vector3(x, y, z), deg_to_rad(yaw))
 	for i in 6: await get_tree().physics_frame
+
+## Watch a scene, and keep stills of it: "waking@2,5,9". Answers whatever it is asked.
+func film(what: String, name_: String, at: Array) -> void:
+	game.playing = true
+	game.world.call(what)
+	var t := 0.0
+	var i := 0
+	while i < at.size():
+		await get_tree().process_frame
+		t += get_process_delta_time()
+		if t >= at[i]:
+			await snap("%s%d" % [name_, i], 0)
+			i += 1
+			for b in game.ui.choices.get_children():
+				if b is Button and game.ui.choices.visible: b.pressed.emit()
