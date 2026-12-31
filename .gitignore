@@ -1,4 +1,6 @@
 .godot/
+.venv/
 build/
 *.keystore
 *.apk
+__pycache__/

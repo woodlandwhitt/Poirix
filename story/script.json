@@ -1,0 +1,1001 @@
+{
+ "cast": {
+  "poirix": {
+   "name": "Poirix",
+   "voice": "A man in his late fifties. Deep, worn, quiet English voice, very close to the microphone, tired and tender, slow and exact"
+  },
+  "mara": {
+   "name": "Mara Tull",
+   "voice": "A woman in her late sixties. Low gravelly voice, dry Irish accent, unhurried, weathered by wind and smoke"
+  },
+  "finn": {
+   "name": "Finn",
+   "voice": "A man in his late twenties. Warm, quick, nervous voice, northern English accent, breath in it, a smile near the surface"
+  },
+  "vance": {
+   "name": "Oriel Vance",
+   "voice": "A woman in her late forties. Rich velvety low voice, amused and precise, London accent, takes her time"
+  },
+  "caul": {
+   "name": "Brother Caul",
+   "voice": "A man in his late seventies. Thin soft papery voice, gentle Scottish accent, kind, a little out of breath"
+  },
+  "bess": {
+   "name": "Bess Orrin",
+   "voice": "A woman in her fifties. Brisk rough cheerful voice, West Country accent, used to shouting over wind"
+  },
+  "hobb": {
+   "name": "Corporal Hobb",
+   "voice": "A man in his seventies. Gruff clipped old soldier's voice, Yorkshire accent, dry"
+  },
+  "ilka": {
+   "name": "Ilka",
+   "voice": "A woman in her early thirties. Soft hesitant voice, slight Eastern European accent, embarrassed to be asking"
+  },
+  "dunmore": {
+   "name": "Harbourmaster Dunmore",
+   "voice": "A big man in his forties. Booming harassed voice, Welsh accent, always late for something"
+  },
+  "keeper": {
+   "name": "The Tide Keeper",
+   "voice": "An enormous old man. Extremely deep, slow, resonant voice, sleepy, wondering"
+  },
+  "heron": {
+   "name": "The Heron",
+   "voice": "A proud elderly woman. Hoarse, sharp, breathy, cold voice that softens"
+  },
+  "archivist": {
+   "name": "The Archivist",
+   "voice": "A very old person. Dry, careful, whispering, reverent voice, unused for years"
+  }
+ },
+ "lines": {
+  "p1": {
+   "id": "p1",
+   "who": "poirix",
+   "how": "hushed, beginning a story",
+   "text": "Before there was a coast, there was a page."
+  },
+  "p2": {
+   "id": "p2",
+   "who": "poirix",
+   "how": "dry, fond",
+   "text": "I drew the rocks first. Then the water, to give them something to argue with."
+  },
+  "p3": {
+   "id": "p3",
+   "who": "poirix",
+   "how": "warm, then trailing off",
+   "text": "Then lamps, and boats, and people to wait for them. And for a while, I was happy."
+  },
+  "p4": {
+   "id": "p4",
+   "who": "poirix",
+   "how": "low, ashamed",
+   "text": "But I never finished. Not one thing. And a drawing left undone does not keep still."
+  },
+  "p5": {
+   "id": "p5",
+   "who": "poirix",
+   "how": "gentle, urgent, waking someone",
+   "text": "The sea is rubbing us out. So listen to me. You are lying on a beach, and there is a book on your chest. Open your eyes."
+  },
+  "f1": {
+   "id": "f1",
+   "who": "finn",
+   "how": "relieved, laughing with shock",
+   "text": "Oh, thank God. You're breathing. I'd already started deciding what to do with your boots."
+  },
+  "f2": {
+   "id": "f2",
+   "who": "finn",
+   "how": "friendly, nerves showing",
+   "text": "I'm Finn. I run the ferry. Ran the ferry. There's less sea between things than there used to be, and a lot more nothing."
+  },
+  "f3": {
+   "id": "f3",
+   "who": "finn",
+   "how": "quiet, unsettled",
+   "text": "See the crossing? Last night that was a bridge. Now it's a bridge with no middle. No wreck, no splinters. Just rubbed out."
+  },
+  "f4": {
+   "id": "f4",
+   "who": "finn",
+   "how": "whispering, half afraid",
+   "text": "Is that book yours? Because there's ink on the page, and I swear to you, it's moving."
+  },
+  "f_who": {
+   "id": "f_who",
+   "who": "finn",
+   "how": "kind, a bit worried",
+   "text": "You don't know your own name? Right. Well. That's all right. I know some very nice people who don't know anything at all."
+  },
+  "f_where": {
+   "id": "f_where",
+   "who": "finn",
+   "how": "wry",
+   "text": "The Broken Crossing. We're not good at names. We called it that before it broke."
+  },
+  "j1": {
+   "id": "j1",
+   "who": "poirix",
+   "how": "close whisper, encouraging",
+   "text": "Draw what is missing. Don't be neat. Be certain."
+  },
+  "f5": {
+   "id": "f5",
+   "who": "finn",
+   "how": "breathless, delighted",
+   "text": "You drew that. You drew that, and I'm standing on it!"
+  },
+  "f6": {
+   "id": "f6",
+   "who": "finn",
+   "how": "grinning, disbelieving",
+   "text": "I was expecting a bridge. I want it known that I was expecting a bridge."
+  },
+  "f7": {
+   "id": "f7",
+   "who": "finn",
+   "how": "calling after someone, warm",
+   "text": "Go on ahead. Mara's up at the light. She'll be rude to you. It means she likes you."
+  },
+  "m1": {
+   "id": "m1",
+   "who": "mara",
+   "how": "sizing someone up, dry",
+   "text": "That's near enough. Let me look at you. Hm. Ink under the nails. So it's true, then."
+  },
+  "m2": {
+   "id": "m2",
+   "who": "mara",
+   "how": "flat, holding something back",
+   "text": "Mara Tull. Forty years I've kept this light. And last night the stair went. It didn't fall. It just went."
+  },
+  "m3": {
+   "id": "m3",
+   "who": "mara",
+   "how": "lower, serious",
+   "text": "The lamp's dead, and there's a thing out in that channel that only ever slept because of it."
+  },
+  "m4": {
+   "id": "m4",
+   "who": "mara",
+   "how": "brisk, challenging",
+   "text": "You get me a way up there, and I'll get it burning. I don't care what it looks like. I've climbed worse."
+  },
+  "m_book": {
+   "id": "m_book",
+   "who": "mara",
+   "how": "guarded",
+   "text": "I've seen that book before. A man used to sit on that rock with it, all weathers. He'd draw all day and be sorry all night."
+  },
+  "m_fear": {
+   "id": "m_fear",
+   "who": "mara",
+   "how": "blunt, honest",
+   "text": "Afraid? Every night for forty years. You get up and light the lamp anyway. That's all the job is."
+  },
+  "m5": {
+   "id": "m5",
+   "who": "mara",
+   "how": "shouting over wind, alarmed",
+   "text": "No. No, that's not it. Look at it! It's got no eye! He never gave the poor thing an eye!"
+  },
+  "j2": {
+   "id": "j2",
+   "who": "poirix",
+   "how": "remorseful, close",
+   "text": "The Tide Keeper. I began it the winter the harbour froze. It was meant to watch over the boats. I drew everything but the watching."
+  },
+  "j3": {
+   "id": "j3",
+   "who": "poirix",
+   "how": "urgent whisper",
+   "text": "It can't see you. It only hears. Get behind something. If there is nothing to get behind, draw it."
+  },
+  "j4": {
+   "id": "j4",
+   "who": "poirix",
+   "how": "steady, coaching",
+   "text": "Now. While it's still. Give it what I didn't."
+  },
+  "k1": {
+   "id": "k1",
+   "who": "keeper",
+   "how": "waking, full of wonder",
+   "text": "I see. I see the boats. I see you, little line."
+  },
+  "m6": {
+   "id": "m6",
+   "who": "mara",
+   "how": "softly astonished, then a low laugh",
+   "text": "Well, look at that. It's gone and sat down. Forty years I've been frightened of that thing, and it only wanted to do its job."
+  },
+  "m7": {
+   "id": "m7",
+   "who": "mara",
+   "how": "practical, fond in spite of herself",
+   "text": "There's a market across the water. Saltmarket. Ask for Oriel Vance. She deals in drawings. If anyone knows where he ran to, it's her. Mind your purse."
+  },
+  "v1": {
+   "id": "v1",
+   "who": "vance",
+   "how": "amused, savouring it",
+   "text": "Don't tell me. Salt in the hair, ink on the cuff, and that book. Do you know, I have waited eleven years for somebody to walk in with that book."
+  },
+  "v2": {
+   "id": "v2",
+   "who": "vance",
+   "how": "smooth, a practised line",
+   "text": "Oriel Vance. I sell drawings. Which is to say, I sell people what they're missing."
+  },
+  "v3": {
+   "id": "v3",
+   "who": "vance",
+   "how": "playful, then serious",
+   "text": "I know where your Poirix went. Naturally, it'll cost you. Sixty crowns, and the sea gate opens."
+  },
+  "v4": {
+   "id": "v4",
+   "who": "vance",
+   "how": "quieter, meaning it",
+   "text": "Here's the trade. People here have lost things to the white. Find out what. Draw it. Then let it go. That last part's the trick."
+  },
+  "v_him": {
+   "id": "v_him",
+   "who": "vance",
+   "how": "careful, a little sad",
+   "text": "I bought his first drawing. A pear. He asked for it back the next morning. Said the stalk was wrong."
+  },
+  "v_fair": {
+   "id": "v_fair",
+   "who": "vance",
+   "how": "laughing",
+   "text": "Fair? Darling, it's a market. But yes. I have never once cheated an artist. It's far easier to cheat a buyer."
+  },
+  "v5": {
+   "id": "v5",
+   "who": "vance",
+   "how": "inviting",
+   "text": "Or draw something just for me. Anything at all. I'll tell you honestly what it's worth."
+  },
+  "v6": {
+   "id": "v6",
+   "who": "vance",
+   "how": "soft, perceptive",
+   "text": "You've sold four drawings, and you looked ill every single time. Good. A drawing isn't finished until it leaves the book."
+  },
+  "v7": {
+   "id": "v7",
+   "who": "vance",
+   "how": "brisk again, handing something over",
+   "text": "He's past the Long Gale, in the drowned library, with the monk. He left this when he ran. Heavy ink. It'll hold a body up in the air. Don't ask how I tested it."
+  },
+  "v_good": {
+   "id": "v_good",
+   "who": "vance",
+   "how": "genuinely impressed",
+   "text": "Oh, that's good. No, don't explain it. You'll only make it cheaper."
+  },
+  "v_ok": {
+   "id": "v_ok",
+   "who": "vance",
+   "how": "fair, businesslike",
+   "text": "Honest work. I can sell honest work."
+  },
+  "v_poor": {
+   "id": "v_poor",
+   "who": "vance",
+   "how": "kind but amused",
+   "text": "Well. It has courage. I'll give you a little something for the courage."
+  },
+  "v_again": {
+   "id": "v_again",
+   "who": "vance",
+   "how": "teasing",
+   "text": "Another one? You'll flood the market, and it's barely above water as it is."
+  },
+  "b1": {
+   "id": "b1",
+   "who": "bess",
+   "how": "chatty, putting a brave face on it",
+   "text": "I turned round to trim my lamp, and there was a lamp-shaped bit of nothing. I've been mending nets in the dark ever since. You should see the nets."
+  },
+  "b2": {
+   "id": "b2",
+   "who": "bess",
+   "how": "thrilled, laughing",
+   "text": "Oh, look at that! It's warm! You clever thing, it's actually warm!"
+  },
+  "h1": {
+   "id": "h1",
+   "who": "hobb",
+   "how": "deadpan",
+   "text": "Three weeks it's rained through my roof. I don't want a roof. I've had roofs. I want to stand in the rain and not be bothered by it."
+  },
+  "h2": {
+   "id": "h2",
+   "who": "hobb",
+   "how": "gruff, moved, hiding it",
+   "text": "Hm. That'll do. That'll do very well. Go away, please, I've something in my eye."
+  },
+  "i1": {
+   "id": "i1",
+   "who": "ilka",
+   "how": "shy, embarrassed",
+   "text": "It's silly. There was something that slept on my bed. Small and warm, and very rude. I can't remember its name. But I still leave the window open."
+  },
+  "i2": {
+   "id": "i2",
+   "who": "ilka",
+   "how": "overcome, whispering",
+   "text": "Oh. Oh, there you are. There you are, you terrible animal."
+  },
+  "d1": {
+   "id": "d1",
+   "who": "dunmore",
+   "how": "harassed, booming",
+   "text": "I've a sea gate, a lock on the gate, and nothing whatsoever to put in the lock! Do you know how many people have told me to push it?"
+  },
+  "d2": {
+   "id": "d2",
+   "who": "dunmore",
+   "how": "triumphant",
+   "text": "It turns! Ha! Eleven days! Somebody write that down, it turns!"
+  },
+  "wrong1": {
+   "id": "wrong1",
+   "who": "bess",
+   "how": "confused, kind",
+   "text": "That's lovely, that is. I've no idea what it's for. But it's lovely."
+  },
+  "wrong2": {
+   "id": "wrong2",
+   "who": "hobb",
+   "how": "bone dry",
+   "text": "No. Thank you. No."
+  },
+  "wrong3": {
+   "id": "wrong3",
+   "who": "ilka",
+   "how": "gentle",
+   "text": "It's beautiful. But I don't think that would sleep on my bed."
+  },
+  "wrong4": {
+   "id": "wrong4",
+   "who": "dunmore",
+   "how": "baffled",
+   "text": "And what am I meant to do with that? Reason with the lock?"
+  },
+  "j5": {
+   "id": "j5",
+   "who": "poirix",
+   "how": "rueful, over wind",
+   "text": "I drew this wind in a temper. You'll have to be cleverer than it is."
+  },
+  "j6": {
+   "id": "j6",
+   "who": "poirix",
+   "how": "warm, teaching",
+   "text": "There's no one right way across. There never was. Think of anything that has ever left the ground."
+  },
+  "j7": {
+   "id": "j7",
+   "who": "poirix",
+   "how": "quiet pride",
+   "text": "Oh, that's good. I'd never have thought of that."
+  },
+  "j8": {
+   "id": "j8",
+   "who": "poirix",
+   "how": "ashamed, remembering",
+   "text": "The Heron. I gave it one wing, and then somebody knocked at the door."
+  },
+  "r1": {
+   "id": "r1",
+   "who": "heron",
+   "how": "bitter, hoarse, furious",
+   "text": "He left me on this rock with half a sky. Come closer, scribbler. Come and see what half a sky does."
+  },
+  "j9": {
+   "id": "j9",
+   "who": "poirix",
+   "how": "urgent whisper",
+   "text": "It draws breath before it strikes. When the wind drops, that's your moment."
+  },
+  "r2": {
+   "id": "r2",
+   "who": "heron",
+   "how": "shaken, softening",
+   "text": "That is not the wing he promised me. It's crooked. It's strong."
+  },
+  "r3": {
+   "id": "r3",
+   "who": "heron",
+   "how": "regal, almost tender",
+   "text": "Climb on. I've waited thirty years to leave this rock. I'll not do it alone."
+  },
+  "c1": {
+   "id": "c1",
+   "who": "caul",
+   "how": "gently warning",
+   "text": "Careful. The third step isn't there. I count them every night. There were nine on Sunday."
+  },
+  "c2": {
+   "id": "c2",
+   "who": "caul",
+   "how": "serene, with humour",
+   "text": "I'm Caul. I kept his books. I can't see what the white has taken, so as far as I'm concerned, I still have all of it. It's a great advantage."
+  },
+  "c3": {
+   "id": "c3",
+   "who": "caul",
+   "how": "lowering his voice",
+   "text": "He's at the bottom, among the pages he was ashamed of. But the Archivist won't let you by. It was drawn to remember everything, and he never gave it a mouth to say so."
+  },
+  "c_dark": {
+   "id": "c_dark",
+   "who": "caul",
+   "how": "kind, amused",
+   "text": "The dark? Oh, you get used to it. You bring your own light, or you borrow someone else's. That's most of life, I find."
+  },
+  "c_why": {
+   "id": "c_why",
+   "who": "caul",
+   "how": "thoughtful, sad",
+   "text": "Why did he stop? He had a perfect picture in his head, and a hand that could only draw what hands can draw. He never forgave the hand."
+  },
+  "j10": {
+   "id": "j10",
+   "who": "poirix",
+   "how": "very low, tense",
+   "text": "Make a light. The floor is only there when someone's looking at it."
+  },
+  "j11": {
+   "id": "j11",
+   "who": "poirix",
+   "how": "hushed, guilty",
+   "text": "It has kept every page I tore out. It isn't angry with you. It has been trying to tell me something for twenty years."
+  },
+  "a1": {
+   "id": "a1",
+   "who": "archivist",
+   "how": "first words in years, trembling",
+   "text": "At last. At last. He is not lost. He is hiding. Behind the last page."
+  },
+  "a2": {
+   "id": "a2",
+   "who": "archivist",
+   "how": "wry, whispering",
+   "text": "And he owes me four hundred and twelve apologies. I have them in order."
+  },
+  "c4": {
+   "id": "c4",
+   "who": "caul",
+   "how": "moved, quiet",
+   "text": "Is that its voice? Oh. Oh, that's lovely. I'd always wondered."
+  },
+  "x1": {
+   "id": "x1",
+   "who": "poirix",
+   "how": "tired, wry, looking up",
+   "text": "You shouldn't have come. I say that with affection."
+  },
+  "x2": {
+   "id": "x2",
+   "who": "poirix",
+   "how": "bitter at himself, precise",
+   "text": "They were all wrong, you know. I could see it in my head, perfect. And then my hand would make this smaller thing."
+  },
+  "x3": {
+   "id": "x3",
+   "who": "poirix",
+   "how": "reasonable, frightening in its calm",
+   "text": "So I stopped. And then I thought, it would be kinder to rub it out. Kinder than leaving it half alive."
+  },
+  "x4": {
+   "id": "x4",
+   "who": "poirix",
+   "how": "barely holding together",
+   "text": "You were the last thing I drew. The only one I ever finished. I was so frightened, I left before you woke."
+  },
+  "x5": {
+   "id": "x5",
+   "who": "poirix",
+   "how": "afraid, voice rising",
+   "text": "It's too late. I can't stop it now. I only know how to rub things out!"
+  },
+  "k2": {
+   "id": "k2",
+   "who": "keeper",
+   "how": "vast, calm, arriving",
+   "text": "Little line. I see you. Draw."
+  },
+  "r4": {
+   "id": "r4",
+   "who": "heron",
+   "how": "fierce, joyful",
+   "text": "Did you think I'd let you have the last sky to yourself? Draw!"
+  },
+  "a3": {
+   "id": "a3",
+   "who": "archivist",
+   "how": "strong now, ringing",
+   "text": "I remember everything. Even this. Especially this. Draw."
+  },
+  "x6": {
+   "id": "x6",
+   "who": "poirix",
+   "how": "small, after a storm, honest",
+   "text": "There's one page left. I've been afraid of it for twenty years. What would you put on it?"
+  },
+  "j12": {
+   "id": "j12",
+   "who": "poirix",
+   "how": "hushed",
+   "text": "Anything. It doesn't have to be right."
+  },
+  "x7": {
+   "id": "x7",
+   "who": "poirix",
+   "how": "a surprised, wet laugh",
+   "text": "It's crooked. Oh, it's crooked, and I love it."
+  },
+  "x8": {
+   "id": "x8",
+   "who": "poirix",
+   "how": "disbelieving, small",
+   "text": "You're giving it to me? You'd let it go?"
+  },
+  "x9": {
+   "id": "x9",
+   "who": "poirix",
+   "how": "at peace, warm",
+   "text": "Then it's finished. So that's what it feels like."
+  },
+  "x10": {
+   "id": "x10",
+   "who": "poirix",
+   "how": "accepting, a little proud",
+   "text": "Keep it, then. Keep the book. But promise me something. Let some of them go."
+  },
+  "e1": {
+   "id": "e1",
+   "who": "mara",
+   "how": "content, dry, by a fire",
+   "text": "The stair came back on the Tuesday. It creaks now. It never used to creak. I like it better."
+  },
+  "e2": {
+   "id": "e2",
+   "who": "vance",
+   "how": "smiling, reflective",
+   "text": "He comes to market Thursdays. Draws pears, mostly. Sells every one of them. Terrible stalks."
+  },
+  "e3": {
+   "id": "e3",
+   "who": "finn",
+   "how": "happy, a yarn he loves telling",
+   "text": "And me? I run the ferry. There's plenty of sea again. And if you look just past the point, there's a bit that wasn't there before. That bit's yours."
+  },
+  "n_bridge": {
+   "id": "n_bridge",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A bridge."
+  },
+  "n_ladder": {
+   "id": "n_ladder",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A ladder."
+  },
+  "n_stairs": {
+   "id": "n_stairs",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "Stairs. Going up, one hopes."
+  },
+  "n_sailboat": {
+   "id": "n_sailboat",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A little sailing boat."
+  },
+  "n_canoe": {
+   "id": "n_canoe",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A canoe."
+  },
+  "n_hot_air_balloon": {
+   "id": "n_hot_air_balloon",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A balloon!"
+  },
+  "n_umbrella": {
+   "id": "n_umbrella",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "An umbrella."
+  },
+  "n_parachute": {
+   "id": "n_parachute",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A parachute. How optimistic."
+  },
+  "n_bird": {
+   "id": "n_bird",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A bird."
+  },
+  "n_butterfly": {
+   "id": "n_butterfly",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A butterfly."
+  },
+  "n_airplane": {
+   "id": "n_airplane",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "I have no idea what that is, but it looks fast."
+  },
+  "n_lantern": {
+   "id": "n_lantern",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A lantern."
+  },
+  "n_candle": {
+   "id": "n_candle",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A candle."
+  },
+  "n_campfire": {
+   "id": "n_campfire",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A fire. Careful with that near the stock."
+  },
+  "n_sun": {
+   "id": "n_sun",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "The sun."
+  },
+  "n_moon": {
+   "id": "n_moon",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "The moon."
+  },
+  "n_star": {
+   "id": "n_star",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A star."
+  },
+  "n_key": {
+   "id": "n_key",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A key."
+  },
+  "n_door": {
+   "id": "n_door",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A door."
+  },
+  "n_house": {
+   "id": "n_house",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A house."
+  },
+  "n_tent": {
+   "id": "n_tent",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A tent."
+  },
+  "n_castle": {
+   "id": "n_castle",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A castle."
+  },
+  "n_fence": {
+   "id": "n_fence",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A fence."
+  },
+  "n_lighthouse": {
+   "id": "n_lighthouse",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A lighthouse."
+  },
+  "n_eye": {
+   "id": "n_eye",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "An eye."
+  },
+  "n_mouth": {
+   "id": "n_mouth",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A mouth."
+  },
+  "n_face": {
+   "id": "n_face",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A face."
+  },
+  "n_hand": {
+   "id": "n_hand",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A hand. Everybody finds hands difficult."
+  },
+  "n_ear": {
+   "id": "n_ear",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "An ear?"
+  },
+  "n_feather": {
+   "id": "n_feather",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A feather."
+  },
+  "n_fish": {
+   "id": "n_fish",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A fish."
+  },
+  "n_whale": {
+   "id": "n_whale",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A whale."
+  },
+  "n_octopus": {
+   "id": "n_octopus",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "An octopus."
+  },
+  "n_crab": {
+   "id": "n_crab",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A crab."
+  },
+  "n_snail": {
+   "id": "n_snail",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A snail."
+  },
+  "n_snake": {
+   "id": "n_snake",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A snake."
+  },
+  "n_cat": {
+   "id": "n_cat",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A cat."
+  },
+  "n_dog": {
+   "id": "n_dog",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A dog."
+  },
+  "n_horse": {
+   "id": "n_horse",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A horse."
+  },
+  "n_rabbit": {
+   "id": "n_rabbit",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A rabbit."
+  },
+  "n_flower": {
+   "id": "n_flower",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A flower."
+  },
+  "n_tree": {
+   "id": "n_tree",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A tree."
+  },
+  "n_leaf": {
+   "id": "n_leaf",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A leaf."
+  },
+  "n_mushroom": {
+   "id": "n_mushroom",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A mushroom."
+  },
+  "n_apple": {
+   "id": "n_apple",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "An apple."
+  },
+  "n_pear": {
+   "id": "n_pear",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A pear. Oh, he'd have hated that."
+  },
+  "n_crown": {
+   "id": "n_crown",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A crown."
+  },
+  "n_skull": {
+   "id": "n_skull",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A skull. Cheerful."
+  },
+  "n_sword": {
+   "id": "n_sword",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A sword."
+  },
+  "n_anvil": {
+   "id": "n_anvil",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "An anvil."
+  },
+  "n_book": {
+   "id": "n_book",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A book."
+  },
+  "n_cup": {
+   "id": "n_cup",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A cup."
+  },
+  "n_hourglass": {
+   "id": "n_hourglass",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "An hourglass."
+  },
+  "n_violin": {
+   "id": "n_violin",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A violin."
+  },
+  "n_lightning": {
+   "id": "n_lightning",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "Lightning."
+  },
+  "n_cloud": {
+   "id": "n_cloud",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A cloud."
+  },
+  "n_snowflake": {
+   "id": "n_snowflake",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A snowflake."
+  },
+  "n_mountain": {
+   "id": "n_mountain",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A mountain."
+  },
+  "n_map": {
+   "id": "n_map",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A map."
+  },
+  "n_dragon": {
+   "id": "n_dragon",
+   "who": "vance",
+   "how": "appraising, naming what she sees",
+   "text": "A dragon!"
+  }
+ },
+ "seen": [
+  "f1",
+  "f2",
+  "f3",
+  "f4",
+  "f_who",
+  "f_where",
+  "f5",
+  "f6",
+  "m1",
+  "m2",
+  "m3",
+  "m4",
+  "m_book",
+  "m_fear",
+  "m6",
+  "m7",
+  "v1",
+  "v2",
+  "v3",
+  "v4",
+  "v_him",
+  "v_fair",
+  "v5",
+  "v6",
+  "v7",
+  "v_good",
+  "v_ok",
+  "v_poor",
+  "v_again",
+  "b1",
+  "b2",
+  "h1",
+  "h2",
+  "i1",
+  "i2",
+  "d1",
+  "d2",
+  "wrong1",
+  "wrong2",
+  "wrong3",
+  "wrong4",
+  "c1",
+  "c2",
+  "c3",
+  "c_dark",
+  "c_why",
+  "c4",
+  "x1",
+  "x2",
+  "x3",
+  "x4",
+  "x5",
+  "x6",
+  "x7",
+  "x8",
+  "x9",
+  "x10"
+ ]
+}
