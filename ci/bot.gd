@@ -293,8 +293,12 @@ func face(who: Actor, sec: float, shut := 0.0, near := 1.0) -> void:
 			who.play = FileAccess.get_file_as_bytes("res://art/talk/%s.bin" % l)
 			who.talking = true
 			who.clock = sec
-		who.next_blink = 0.09 + get_process_delta_time() if shut > 0.0 else 3.0
+		who.next_blink = 3.0
 		await get_tree().process_frame
+	who.set_process(false)
+	who.dress("shut", shut)
+	for i in 2: await get_tree().process_frame
+	who.set_process.call_deferred(shut == 0.0)
 
 ## Somebody from head to foot, from dist away at angle deg.
 func whole(who: Actor, dist: float, deg: float) -> void:

@@ -147,16 +147,25 @@ func _process(dt: float) -> void:
 	var ease_ := 1.0 - exp(-dt * (38.0 if talking else 9.0))
 	for i in KEYS: now[i] = lerpf(now[i], want[i], ease_)
 	nod = nod.lerp(turn, 1.0 - exp(-dt * 7.0))
+	# Lean toward the strongest: half of one mouth and half of another is nobody's mouth.
+	var rest := 1.0
+	var loud := PackedFloat32Array()
+	loud.resize(KEYS)
+	for i in range(2, KEYS): rest -= now[i]
+	var sum := pow(maxf(0.0, rest), 1.6)
+	for i in range(2, KEYS):
+		loud[i] = pow(maxf(0.0, now[i]), 1.6)
+		sum += loud[i]
 	# The four strongest expressions go to the card.
 	var at := Vector4(2, 3, 4, 5)
 	var amt := Vector4.ZERO
 	for i in range(2, KEYS):
 		for j in 4:
-			if now[i] > amt[j]:
+			if loud[i] / sum > amt[j]:
 				for m in range(3, j, -1):
 					amt[m] = amt[m - 1]
 					at[m] = at[m - 1]
-				amt[j] = now[i]
+				amt[j] = loud[i] / sum
 				at[j] = i
 				break
 	dress("at", at)

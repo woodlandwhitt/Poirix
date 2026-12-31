@@ -21,8 +21,9 @@ SEED={k:101+i for i,k in enumerate(REF)}
 import zlib
 hash_=lambda s: zlib.crc32(s.encode())
 def run(reqs,extra=[]):
+    # A rare take never stops talking: give each batch fifteen minutes.
     p=f"{W}/_req.json"; json.dump({"requests":reqs},open(p,"w"),indent=1)
-    subprocess.run([CLI,"--task","tts","--family","voxcpm2","--model",MODEL,"--backend","cpu","--threads","2","--request-sequence",p]+extra,stdout=subprocess.DEVNULL)
+    subprocess.run([CLI,"--task","tts","--family","voxcpm2","--model",MODEL,"--backend","cpu","--threads","2","--request-sequence",p]+extra,stdout=subprocess.DEVNULL,timeout=900)
 if STEP in ("refs","all"):
     for k,t in REF.items():
         o=f"{W}/refs/{k}.wav"
@@ -33,7 +34,11 @@ if STEP in ("lines","all"):
     todo=[l for w in order for l in S["lines"].values() if l["who"]==w and not os.path.exists(f"{W}/raw/{l['id']}.wav")]
     only=sys.argv[5].split(",") if len(sys.argv)>5 else None
     todo=[l for l in todo if not only or l["id"] in only]
+    T=f"{W}/tries.json"; tries=json.load(open(T)) if os.path.exists(T) else {}      # a take that failed is not tried the same way twice
     for i in range(0,len(todo),5):
         part=todo[i:i+5]
-        run([{"id":l["id"],"text":f"({l['how']}){l.get('say',l['text'])}","voice_ref":f"{W}/refs/{l['who']}.wav","seed":700+(hash_(l["id"])%997)} for l in part],["--out-dir",f"{W}/raw"])
+        for l in part: tries[l["id"]]=tries.get(l["id"],0)+1
+        json.dump(tries,open(T,"w"))
+        try: run([{"id":l["id"],"text":f"({l['how']}){l.get('say',l['text'])}","voice_ref":f"{W}/refs/{l['who']}.wav","seed":700+(hash_(l["id"])%997)+1000*(tries[l["id"]]-1)} for l in part],["--out-dir",f"{W}/raw"])
+        except subprocess.TimeoutExpired: print("gave up on a take",flush=True)
         print(i+len(part),"of",len(todo),flush=True)
