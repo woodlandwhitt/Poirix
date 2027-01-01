@@ -20,7 +20,7 @@ None of them exists.
 They ran through [audio.cpp](https://github.com/0xShug0/audio.cpp), [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) and ONNX Runtime. None of the models ships with the game.
 
 ## The book that reads
-Trained on the **[Quick, Draw! dataset](https://github.com/googlecreativelab/quickdraw-dataset)**, made available by Google, Inc. under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Fifteen million drawings by strangers. Thank you all.
+Trained on the **[Quick, Draw! dataset](https://github.com/googlecreativelab/quickdraw-dataset)**, made available by Google, Inc. under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its drawings came from millions of strangers. Thank you all.
 
 ## Sound
 - Weather, water, footsteps and paper cut from CC0 recordings on [OpenGameArt](https://opengameart.org) by AustralWaves, Kenney, rubberduck and jasinski.

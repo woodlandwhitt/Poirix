@@ -62,13 +62,36 @@ func settings() -> void:
 	AudioServer.set_bus_mute(0, save.mute)
 	var v := get_viewport()
 	v.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
-	v.scaling_3d_scale = [0.62, 0.80, 1.0][save.quality]
+	v.scaling_3d_scale = SHARP[save.quality]
+	_slow = 0.0
+	_frames = 0
 	v.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X][save.quality]
 	v.anisotropic_filtering_level = [Viewport.ANISOTROPY_2X, Viewport.ANISOTROPY_4X, Viewport.ANISOTROPY_8X][save.quality]
 	v.mesh_lod_threshold = [2.5, 1.4, 1.0][save.quality]
 	RenderingServer.directional_shadow_atlas_set_size([1024, 2048, 3072][save.quality], true)
 	Engine.max_fps = [30, 60, 60][save.quality]
 	if world and not world.sky.is_empty(): (world.sky.sun as DirectionalLight3D).shadow_enabled = save.quality > 0
+
+## Keep it smooth: give up a little sharpness when the phone is struggling, and take it back when it is not.
+const SHARP := [0.62, 0.80, 1.0]
+var _slow := 0.0
+var _frames := 0
+func _pace(dt: float) -> void:
+	if quick or not live or get_viewport().disable_3d or not OS.has_feature("mobile"): return
+	_slow += dt
+	_frames += 1
+	if _slow < 2.0: return
+	var fps := _frames / _slow
+	_slow = 0.0
+	_frames = 0
+	var v := get_viewport()
+	var most: float = SHARP[save.quality]
+	var goal_ := 28.0 if save.quality == 0 else 40.0
+	if fps < goal_ * 0.55 and save.quality > 0 and v.scaling_3d_scale <= 0.52:
+		save.quality -= 1
+		settings()
+	elif fps < goal_: v.scaling_3d_scale = maxf(0.5, v.scaling_3d_scale - (0.10 if fps < goal_ * 0.7 else 0.05))
+	elif fps > goal_ * 1.35 or (save.quality == 0 and fps > 29.0): v.scaling_3d_scale = minf(most, v.scaling_3d_scale + 0.03)
 
 func view() -> Camera3D: return director.cam if director.on else player.cam
 
@@ -191,6 +214,7 @@ func rubbed_out() -> void:
 
 # ---------------------------------------------------------------- every frame
 func _process(dt: float) -> void:
+	_pace(dt)
 	if not playing or not is_instance_valid(world): return
 	player.lift = world.lift_at(player.global_position)
 	player.drift = world.gust

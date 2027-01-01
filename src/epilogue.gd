@@ -12,7 +12,7 @@ const CREDITS := [
 	["The faces", "None of them exists. FLUX.2 klein by Black Forest Labs. Moved by Ditto, by Ant Group"],
 	["The coast", "Photographed stones, ships, trees and skies from Poly Haven, given away for nothing"],
 	["The sea and the weather", "Recordings from OpenGameArt, in the public domain"],
-	["The book that reads", "Taught with Quick, Draw! sketches by fifteen million people, collected by Google"],
+	["The book that reads", "Taught with Quick, Draw! sketches by millions of strangers, collected by Google"],
 	["The letters", "IM Fell English, EB Garamond, Cinzel, La Belle Aurore, Homemade Apple"],
 	["Made with", "Godot Engine"], ["", ""], ["", "Nothing drawn is ever quite finished."], ["", "Let some of them go."]]
 
@@ -27,6 +27,7 @@ func play() -> void:
 	var d: Director = game.director
 	d.on = true
 	d.skipping = false
+	game.playing = false
 	game.ui.layer = 5
 	game.ui.skip.show()
 	game.sound.weather({"waves": -16.0})

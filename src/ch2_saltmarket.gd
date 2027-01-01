@@ -273,7 +273,7 @@ func story() -> void:
 		await d.wait(6.5)
 		d.close(Vector3(0, 2.6, -13))
 		goal("Find Oriel Vance", vance.eyes())
-		await near(vance.global_position, 4.2)
+		await near(vance.global_position, 5.0)
 		if not alive: return
 		d.open()
 		d.on_face(vance, 1.0, 1.7, 28.0)

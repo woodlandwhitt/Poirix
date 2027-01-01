@@ -86,7 +86,7 @@ func _ready() -> void:
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		root.add_child(l)
-	style(who, "Cinzel", 17, GOLD, 4)
+	style(who, "Cinzel", 18, Color("f3cf86"), 6)
 	style(line, "EBGaramond", 29, Color("f7efdf"), 6)
 	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	line.vertical_alignment = VERTICAL_ALIGNMENT_TOP
@@ -151,7 +151,7 @@ func _build_hud() -> void:
 	hud.add_child(goal)
 	style(goal, "IMFellEnglish-Italic", 27, Color("f3e6cb"), 7)
 	hud.add_child(hint)
-	style(hint, "EBGaramond", 22, Color("f3e6cb"), 6)
+	style(hint, "EBGaramond-Italic", 27, Color("fff3d6"), 9)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hud.add_child(purse)

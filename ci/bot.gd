@@ -367,3 +367,19 @@ func film(what: String, name_: String, at: Array) -> void:
 			i += 1
 			for b in game.ui.choices.get_children():
 				if b is Button and game.ui.choices.visible: b.pressed.emit()
+
+## The credits, with some drawings in them.
+func credits() -> void:
+	game.ui.hud.hide()
+	game.ui.black.color.a = 0.0
+	for w: Array in [["a bridge", "span"], ["a balloon", "balloon"], ["wings", "wing"], ["the keeper's eye", "x"]]: game.save.page(w[0], doodle(w[1]))
+	var e := load("res://src/epilogue.gd").new(game) as Node
+	game.add_child(e)
+	e.play()
+	for i in 120: await get_tree().process_frame
+	await snap("cr0", 0)
+	game.director.skipping = true
+	for i in 12: await get_tree().process_frame
+	for k in 3:
+		for i in 90: await get_tree().process_frame
+		await snap("cr%d" % (k + 1), 0)
