@@ -32,8 +32,13 @@ capture(){
   adb shell pidof "$pkg"
 }
 capture title
-adb shell input tap 640 640
-sleep 12
+adb shell input tap 250 305       # New story
+sleep 14
 capture opening
+adb shell input tap 1192 36       # Skip the prologue
+sleep 50
+capture beach
+sleep 25
+capture finn
 adb logcat -d -s godot Godot AndroidRuntime | tail -40
 if adb logcat -d -s godot Godot AndroidRuntime | grep -E 'SCRIPT ERROR|SHADER ERROR|Program linking failed|Convex decomposing failed|FATAL EXCEPTION'; then exit 1; fi

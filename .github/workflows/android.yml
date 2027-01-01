@@ -46,7 +46,7 @@ jobs:
   device:
     needs: android
     runs-on: ubuntu-latest
-    timeout-minutes: 9
+    timeout-minutes: 16
     steps:
       - uses: actions/checkout@v6
         with:
@@ -71,8 +71,8 @@ jobs:
           emulator -list-avds | grep Harbor
           emulator -accel-check || true
       - name: Install and play through touch input
-        timeout-minutes: 5
-        run: timeout 270 bash ci/device.sh
+        timeout-minutes: 10
+        run: timeout 560 bash ci/device.sh
       - uses: actions/upload-artifact@v6
         if: always()
         with:
