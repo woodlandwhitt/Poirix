@@ -111,6 +111,9 @@ func begin(chapter: int) -> void:
 
 func enter(chapter: int) -> void:
 	director.hush()
+	if not quick:
+		ui.turning.show()
+		for i in 3: await get_tree().process_frame      # let the sign reach the glass before the work begins
 	maker.clear()
 	for n in maker.get_children(): n.queue_free()
 	maker.made.clear()
@@ -120,10 +123,12 @@ func enter(chapter: int) -> void:
 		world.alive = false
 		world.queue_free()
 		await get_tree().process_frame
+	var began := Time.get_ticks_msec()
 	world = load(PLACES[chapter]).new(self)
 	add_child(world)
 	world.build()
 	settings()
+	print("Chapter ", chapter, " ready in ", (Time.get_ticks_msec() - began) / 1000.0, " s")
 	var s := world.start_at()
 	player.put(s[0], s[1])
 	player.health = 100.0
@@ -134,6 +139,7 @@ func enter(chapter: int) -> void:
 	if not quick:
 		await get_tree().process_frame
 		await get_tree().process_frame
+	ui.turning.hide()
 	world.story()
 
 func card(chapter: int) -> void:

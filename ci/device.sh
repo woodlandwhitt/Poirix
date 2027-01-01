@@ -36,9 +36,16 @@ adb shell input tap 250 305       # New story
 sleep 14
 capture opening
 adb shell input tap 1192 36       # Skip the prologue
-sleep 50
+# This phone is imaginary and slow: give the chapter up to five minutes to be put together.
+for tick in {1..100}; do
+  if timeout 10 adb logcat -d -s godot | grep -q 'Chapter 1 ready'; then break; fi
+  sleep 3
+done
+timeout 10 adb logcat -d -s godot | grep 'Chapter 1 ready'
+capture ready
+sleep 45
 capture beach
-sleep 25
+sleep 45
 capture finn
 adb logcat -d -s godot Godot AndroidRuntime | tail -40
 if adb logcat -d -s godot Godot AndroidRuntime | grep -E 'SCRIPT ERROR|SHADER ERROR|Program linking failed|Convex decomposing failed|FATAL EXCEPTION'; then exit 1; fi

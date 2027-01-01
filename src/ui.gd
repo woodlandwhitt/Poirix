@@ -9,6 +9,7 @@ var film := ColorRect.new()
 var hud := Control.new()
 var bars := [ColorRect.new(), ColorRect.new()]
 var black := ColorRect.new()
+var turning := Label.new()      # shown while a chapter is being put together
 var hurt := ColorRect.new()
 var who := Label.new()
 var line := Label.new()
@@ -103,6 +104,13 @@ func _ready() -> void:
 	style(chapter_b, "IMFellEnglish-Italic", 64, Color("f7efdf"), 8)
 	black.color = Color.BLACK
 	full(black)
+	style(turning, "IMFellEnglish-Italic", 30, Color("b79a68"))
+	turning.text = "Turning the page…"
+	turning.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	turning.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	turning.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	full(turning)
+	turning.hide()
 	plain_button(skip, "Skip  ›", 19)
 	root.add_child(skip)
 	skip.pressed.connect(func(): game.director.skipping = true)
