@@ -73,6 +73,8 @@ func shelf(at: Vector3, yaw: float, full := 0.8) -> void:
 
 func _porch() -> void:
 	caul = person("caul", Vector3(2.9, floor_y, 14.0), 1.52)
+	caul.dress("key", Color(0.70, 0.84, 1.0))      # by moonlight
+	caul.dress("gain", 0.9)
 	# His lectern hides nothing he'd be ashamed of.
 	var wood := Kit.surface("old_planks_02", 0.9, Color(0.62, 0.5, 0.42))
 	var c := Vector3(2.9, floor_y, 14.6)
